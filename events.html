@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+		
+		<title>SFC/Ігри</title>
+
+		<link rel="stylesheet" href="styles/main.css">
+
+		<script src="vendor/gsap/gsap.min.js" defer></script>
+		<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+		<script src="vendor/lenis/lenis.min.js" defer></script>
+
+		<script src="scripts/app.js" defer></script>
+		
+		<style>
+		:root {
+color-scheme: dark;
+font-family: Arial, sans-serif;
+background: #111a17;
+color: #f2f5f0;
+}
+* { box-sizing: border-box; }
+
+body {
+margin: 0;
+padding: 24px 16px;
+background: #101714;
+color: #f2f5f0;
+font-family: Arial, sans-serif;
+}
+
+main { max-width: 800px; margin: auto; }
+h1 { margin-top: 0; }
+h2 { font-size: 20px; }
+
+.intro {
+margin: 0 0 24px;
+color: #b8c6bb;
+}
+
+.calendar, .card {
+padding: 16px;
+border: 1px solid #3b5541;
+border-radius: 14px;
+background: #1b2820;
+}
+
+.calendar-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+
+.calendar-header h2 {
+margin: 0;
+text-align: center;
+text-transform: capitalize;
+}
+
+button {
+border: 1px solid #66816b;
+border-radius: 8px;
+background: #293d2f;
+color: white;
+cursor: pointer;
+font: inherit;
+}
+
+.nav { width: 40px; height: 40px; font-size: 24px; }
+
+.weekdays, .days {
+display: grid;
+grid-template-columns: repeat(7, minmax(0, 1fr));
+gap: 5px;
+text-align: center;
+}
+
+.weekdays {
+margin: 18px 0 8px;
+color: #b7c7ba;
+font-size: 13px;
+}
+
+.day {
+min-height: 56px;
+padding: 5px 2px;
+}
+
+.day.has-game { border-color: #b5e477; }
+.day.selected { background: #b5e477; color: #172017; }
+
+.dot { display: block; margin-top: 3px; font-size: 11px; }
+
+.section-header {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+margin: 24px 0 12px;
+}
+
+.section-header h2 { margin: 0; }
+.reset { padding: 8px 10px; }
+[hidden] { display: none !important; }
+
+.poster {
+display: block;
+width: 100%;
+max-width: 360px;
+aspect-ratio: 9 / 16;
+margin-bottom: 16px;
+border-radius: 10px;
+object-fit: cover;
+}
+
+.card { margin-bottom: 12px; }
+.card h3 { margin-top: 0; }
+.card p { line-height: 1.5; }
+
+.link {
+display: inline-block;
+padding: 10px 14px;
+border-radius: 8px;
+background: #b5e477;
+color: #172017;
+font-weight: bold;
+text-decoration: none;
+}
+
+.muted { color: #b7c7ba; }
+
+.card-content {
+display: flex;
+align-items: flex-start;
+gap: 16px;
+}
+
+.card-content .poster {
+width: 40%;
+max-width: 240px;
+flex-shrink: 0;
+margin-bottom: 0;
+}
+
+.card-text {
+flex: 1;
+min-width: 0;
+}
+
+@media (max-width: 560px) {
+.card-content {
+flex-direction: column;
+}
+
+.card-content .poster {
+width: 100%;
+max-width: 360px;
+}
+}
+
+</style>
+	</head>
+
+	<body>
+
+		<div class="pattern"></div>
+
+		<header class="header-top">
+			<div class="top-line">
+				<div class="top-line__left">
+					<a href="index.html" class="top-mnu">
+						<img src="img/logo.png" alt="Alt">
+					</a>
+				</div>
+				<div class="top-line__center">
+					<ul>
+						<li><a href="tel:+38(077)776-25-45" class="top-mnu">380 777 762 545</a></li>
+						<li><a href="tel:+38(077)754-57-62" class="top-mnu">380 777 545 762</a></li>
+					</ul>
+				</div>
+				<div class="top-line__right">
+					<div class="mnu-button">
+						<button class="mnu-button__menu">
+							<span>
+							</span>
+							<span>
+							</span>
+						</button>
+					</div>
+					<div class="main-menu-background">
+					</div>
+					<div class="main-menu">
+						<nav class="main-menu__inner">
+							<ul>
+								<li><a href="AboutUs.html" data-text="Про клуб">Про клуб<span></span></a></li>
+								<li><a href="SocialMedia.html" data-text="Наші соцмережі">Наші соцмережі</span></a></li>
+								<!-- <li><a href="https://forms.gle/YSXNUU3yCzW695LC8"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li> -->
+								<li><a href="registry.html"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li>
+								<li><a href="price.html" data-text="ЦІНИ">ЦІНИ<span></span></a></li>
+								<li><a href="events.html" data-text="Анонси ігор">Анонси ігор<span></span></a></li>
+								<li><a href="promotions.html" data-text="АКЦІЇ">АКЦІЇ<span></span></a></li>
+								<!-- <li><a href="rules.html" data-text="Правила клубу">Правила клубу<span></span></a></li> -->
+								<!-- <li><a href="#" data-text="IPSC">IPSC<span></span></a></li> -->
+								<!-- <li><a href="#" data-text="GYM">GYM<span></span></a></li> -->
+								<!-- <li><a href="#" data-text="Тир">Тир<span></span></a></li> -->
+								<!-- <li><a href="#" data-text="Медіа звіти">Медіа звіти<span></span></a></li> -->
+								<li><a href="shop.html" data-text="Магазин">Магазин<span></span></a></li>
+								<li><a href="repair.html" data-text="Майстерня">Майстерня<span></span></a></li>
+							</ul>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</header>
+		
+		<body>
+
+<main>
+<h1>Календар страйкбольних ігор</h1>
+<p class="intro">Оберіть позначену дату, щоб переглянути анонс гри.</p>
+
+<section class="calendar" aria-label="Календарь игр">
+<div class="calendar-header">
+<button class="nav" id="prev" type="button" aria-label="Предыдущий месяц">‹</button>
+<h2 id="month"></h2>
+<button class="nav" id="next" type="button" aria-label="Следующий месяц">›</button>
+</div>
+
+<div class="weekdays" aria-hidden="true">
+<span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span>
+<span>Пт</span><span>Сб</span><span>Нд</span>
+</div>
+
+<div class="days" id="days"></div>
+</section>
+
+<section>
+<div class="section-header">
+<h2 id="listTitle">Найближчі ігри</h2>
+<button class="reset" id="reset" type="button" hidden>
+Показати всі найближчі
+</button>
+</div>
+<div id="announcements"></div>
+</section>
+</main>
+
+<script>
+function dateKey(date) {
+const year = date.getFullYear();
+const month = String(date.getMonth() + 1).padStart(2, "0");
+const day = String(date.getDate()).padStart(2, "0");
+return `${year}-${month}-${day}`;
+}
+
+function formatDate(key) {
+const [year, month, day] = key.split("-").map(Number);
+return new Intl.DateTimeFormat("uk-UA", {
+day: "numeric",
+month: "long",
+year: "numeric"
+}).format(new Date(year, month - 1, day));
+}
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+// Тестовая игра всегда находится в будущем.
+const demoDate = new Date(today);
+demoDate.setDate(demoDate.getDate() + 2);
+
+const games = [
+{
+date: "2026-12-05",
+time: "12:00",
+title: "Гра тижня",
+description: "Після тренінгу новачки, зокрема діти, отримають базові навички безпечного поводження з пістолетом і потренуються влучно стріляти. Досвідчені учасники зможуть удосконалити навички у форматі Speed Shooting. Учасникам Pistol Day особливо сподобався електромеханічний стенд із мішенями «Дуель». Після практичної частини дорослі за бажанням зможуть зіграти в страйкбол у форматах CQB, Speedsoft і SpeedCQB. Для дітей будуть доступні CQB Junior та орбібольна гра. Участь у цих іграх — без доплати. За потреби окремо оплачується прокат спорядження.",
+image: "img/05.12.2026.png",
+link: "https://t.me/IPSC_ActionAir/4"
+},
+{
+<!-- date: dateKey(demoDate), -->
+date: "2026-12-06",
+time: "12:00",
+title: "Гра тижня",
+description: "Відвідування арени SFC - це можливість активно провести час, удосконалити влучність, швидкість реакції, витривалість та навички тактичної стрільби. Безпечні й комфортні умови та динамічний ігровий процес подарують багато позитивних емоцій. Різноманітність ігрової карти та обладнання арени дає змогу пропонувати різні сценарії ігор і тренувань. Оскільки цей день не має визначеної тематики, гравці можуть обрати сценарій на місці.",
+image: "img/06.12.2026.png",
+link: "https://t.me/c/3584331431/7/31"
+}
+];
+
+let year = today.getFullYear();
+let month = today.getMonth();
+let selectedDate = null;
+
+const daysEl = document.getElementById("days");
+const monthEl = document.getElementById("month");
+const listEl = document.getElementById("announcements");
+const titleEl = document.getElementById("listTitle");
+const resetEl = document.getElementById("reset");
+
+function renderCalendar() {
+monthEl.textContent = new Intl.DateTimeFormat("uk-UA", {
+month: "long",
+year: "numeric"
+}).format(new Date(year, month, 1));
+
+daysEl.replaceChildren();
+
+const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+const totalDays = new Date(year, month + 1, 0).getDate();
+
+for (let i = 0; i < firstWeekday; i++) {
+daysEl.append(document.createElement("span"));
+}
+
+for (let number = 1; number <= totalDays; number++) {
+const key = dateKey(new Date(year, month, number));
+const count = games.filter(game => game.date === key).length;
+const button = document.createElement("button");
+
+button.type = "button";
+button.className = "day";
+button.setAttribute("aria-label", `${formatDate(key)}, игр: ${count}`);
+button.setAttribute("aria-pressed", selectedDate === key);
+
+if (count) button.classList.add("has-game");
+if (selectedDate === key) button.classList.add("selected");
+
+button.textContent = number;
+
+if (count) {
+const marker = document.createElement("span");
+marker.className = "dot";
+marker.textContent = `● ${count}`;
+button.append(marker);
+}
+
+button.addEventListener("click", () => {
+selectedDate = key;
+renderCalendar();
+renderAnnouncements();
+});
+
+daysEl.append(button);
+}
+}
+
+function renderAnnouncements() {
+listEl.replaceChildren();
+resetEl.hidden = selectedDate === null;
+titleEl.textContent = selectedDate
+? `Игры на ${formatDate(selectedDate)}`
+: "Ближайшие игры";
+
+const visible = games
+.filter(game => selectedDate
+? game.date === selectedDate
+: game.date >= dateKey(today))
+.sort((a, b) =>
+a.date.localeCompare(b.date) || a.time.localeCompare(b.time)
+);
+
+if (!visible.length) {
+const message = document.createElement("p");
+message.className = "muted";
+message.textContent = "На выбранную дату игр нет.";
+listEl.append(message);
+return;
+}
+
+for (const game of visible) {
+const card = document.createElement("article");
+card.className = "card";
+
+const heading = document.createElement("h3");
+heading.textContent = game.title;
+
+const details = document.createElement("p");
+details.textContent = `${formatDate(game.date)} · ${game.time}`;
+
+const description = document.createElement("p");
+description.textContent = game.description;
+
+const link = document.createElement("a");
+link.className = "link";
+link.href = game.link;
+link.target = "_blank";
+link.rel = "noopener noreferrer";
+link.textContent = "Записаться на игру";
+
+const content = document.createElement("div");
+content.className = "card-content";
+
+const text = document.createElement("div");
+text.className = "card-text";
+text.append(heading, details, description, link);
+
+if (game.image) {
+const image = document.createElement("img");
+image.className = "poster";
+image.src = game.image;
+image.alt = `Афиша: ${game.title}`;
+image.loading = "lazy";
+content.append(image);
+}
+
+content.append(text);
+card.append(content);
+listEl.append(card);
+}
+}
+
+function changeMonth(offset) {
+const date = new Date(year, month + offset, 1);
+year = date.getFullYear();
+month = date.getMonth();
+renderCalendar();
+}
+
+document.getElementById("prev").addEventListener("click", () => changeMonth(-1));
+document.getElementById("next").addEventListener("click", () => changeMonth(1));
+
+resetEl.addEventListener("click", () => {
+selectedDate = null;
+renderCalendar();
+renderAnnouncements();
+});
+
+renderCalendar();
+renderAnnouncements();
+</script>
+
+
+		<footer class="footer-line">
+			<a href="tel:+38(077)776-25-45"><ion-icon size="large" name="call"></ion-icon></a>
+			<a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank"><img src="img/pin.png" alt="Alt"></a>
+			<a href="https://www.youtube.com/@SFC.Airsoft" target="_blank"><ion-icon size="large" name="logo-youtube"></ion-icon></a>
+			<a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank"><ion-icon size="large" name="logo-facebook"></ion-icon></a>
+			<a href="https://www.tiktok.com/@strikeforceclub" target="_blank"><ion-icon size="large" name="logo-tiktok"></ion-icon></a>
+			<a href="https://www.instagram.com/strikeforceclub" target="_blank"><ion-icon size="large" name="logo-instagram"></ion-icon></a>
+		</footer>
+
+		<script  type = "module"  src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js " > </script> 
+		<script nomodule src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js " >   </script>
+	</body>
+</html>

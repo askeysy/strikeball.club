@@ -18,7 +18,8 @@
 
 
 body {
-	background-color: #4b5320;
+	/* background-color: #4b5320; */
+	background: #111a17;
 	color: #fff;
 	font-family: "volja-regular_w", normal;
 }

@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <url>
-    <loc>https://strikeball.club</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://strikeball.club/SocialMedia</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://strikeball.club/price</loc>
-    <priority>0.8</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://strikeball.club/index.html</loc></url>
+<url><loc>https://strikeball.club/AboutUs.html</loc></url>
+<url><loc>https://strikeball.club/price.html</loc></url>
+<url><loc>https://strikeball.club/events.html</loc></url>
+<url><loc>https://strikeball.club/SocialMedia.html</loc></url>
+<url><loc>https://strikeball.club/repair.html</loc></url>
+<url><loc>https://strikeball.club/shop.html</loc></url>
+<url><loc>https://strikeball.club/promotions.html</loc></url>
+<url><loc>https://strikeball.club/registry.html</loc></url>
 </urlset>
