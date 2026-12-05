@@ -10,7 +10,9 @@
 		<meta name="description" content="Замовляйте тактичну гру страйкбол в Дніпрі для дорослих і дітей. Отримайте незабутні емоції в страйкбольному клубі в Дніпрі">
 		<title>SFC/Ігри</title>
 
+		
 		<link rel="stylesheet" href="styles/main.css">
+		<link rel="stylesheet" href="styles/events.css">
 
 		<script src="vendor/gsap/gsap.min.js" defer></script>
 		<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
@@ -18,154 +20,7 @@
 
 		<script src="scripts/app.js" defer></script>
 		
-		<style>
-		:root {
-color-scheme: dark;
-font-family: Arial, sans-serif;
-background: #111a17;
-color: #f2f5f0;
-}
-* { box-sizing: border-box; }
 
-body {
-margin: 0;
-padding: 24px 16px;
-background: #101714;
-color: #f2f5f0;
-font-family: Arial, sans-serif;
-}
-
-main { max-width: 800px; margin: auto; }
-h1 { margin-top: 0; }
-h2 { font-size: 20px; }
-
-.intro {
-margin: 0 0 24px;
-color: #b8c6bb;
-}
-
-.calendar, .card {
-padding: 16px;
-border: 1px solid #3b5541;
-border-radius: 14px;
-background: #1b2820;
-}
-
-.calendar-header {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 10px;
-}
-
-.calendar-header h2 {
-margin: 0;
-text-align: center;
-text-transform: capitalize;
-}
-
-button {
-border: 1px solid #66816b;
-border-radius: 8px;
-background: #293d2f;
-color: white;
-cursor: pointer;
-font: inherit;
-}
-
-.nav { width: 40px; height: 40px; font-size: 24px; }
-
-.weekdays, .days {
-display: grid;
-grid-template-columns: repeat(7, minmax(0, 1fr));
-gap: 5px;
-text-align: center;
-}
-
-.weekdays {
-margin: 18px 0 8px;
-color: #b7c7ba;
-font-size: 13px;
-}
-
-.day {
-min-height: 56px;
-padding: 5px 2px;
-}
-
-.day.has-game { border-color: #b5e477; }
-.day.selected { background: #b5e477; color: #172017; }
-
-.dot { display: block; margin-top: 3px; font-size: 11px; }
-
-.section-header {
-display: flex;
-flex-wrap: wrap;
-align-items: center;
-gap: 12px;
-margin: 24px 0 12px;
-}
-
-.section-header h2 { margin: 0; }
-.reset { padding: 8px 10px; }
-[hidden] { display: none !important; }
-
-.poster {
-display: block;
-width: 100%;
-max-width: 360px;
-aspect-ratio: 9 / 16;
-margin-bottom: 16px;
-border-radius: 10px;
-object-fit: cover;
-}
-
-.card { margin-bottom: 12px; }
-.card h3 { margin-top: 0; }
-.card p { line-height: 1.5; }
-
-.link {
-display: inline-block;
-padding: 10px 14px;
-border-radius: 8px;
-background: #b5e477;
-color: #172017;
-font-weight: bold;
-text-decoration: none;
-}
-
-.muted { color: #b7c7ba; }
-
-.card-content {
-display: flex;
-align-items: flex-start;
-gap: 16px;
-}
-
-.card-content .poster {
-width: 40%;
-max-width: 240px;
-flex-shrink: 0;
-margin-bottom: 0;
-}
-
-.card-text {
-flex: 1;
-min-width: 0;
-}
-
-@media (max-width: 560px) {
-.card-content {
-flex-direction: column;
-}
-
-.card-content .poster {
-width: 100%;
-max-width: 360px;
-}
-}
-
-</style>
 	</head>
 
 	<body>
@@ -181,8 +36,8 @@ max-width: 360px;
 				</div>
 				<div class="top-line__center">
 					<ul>
-						<li><a href="tel:+38(077)776-25-45" class="top-mnu">380 777 762 545</a></li>
-						<li><a href="tel:+38(077)754-57-62" class="top-mnu">380 777 545 762</a></li>
+						<!-- <li><a href="tel:+38(077)776-25-45" class="top-mnu">380 777 762 545</a></li> -->
+						<!-- <li><a href="tel:+38(077)754-57-62" class="top-mnu">380 777 545 762</a></li> -->
 					</ul>
 				</div>
 				<div class="top-line__right">
@@ -204,7 +59,7 @@ max-width: 360px;
 								<!-- <li><a href="https://forms.gle/YSXNUU3yCzW695LC8"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li> -->
 								<li><a href="registry.html"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li>
 								<li><a href="price.html" data-text="ЦІНИ">ЦІНИ<span></span></a></li>
-								<li><a href="events.html" data-text="Анонси ігор">Анонси ігор<span></span></a></li>
+								<li><a href="events.html" data-text="Календар ігор">Календар ігор<span></span></a></li>
 								<li><a href="promotions.html" data-text="АКЦІЇ">АКЦІЇ<span></span></a></li>
 								<!-- <li><a href="rules.html" data-text="Правила клубу">Правила клубу<span></span></a></li> -->
 								<!-- <li><a href="#" data-text="IPSC">IPSC<span></span></a></li> -->
@@ -280,7 +135,7 @@ const games = [
 {
 date: "2026-12-05",
 time: "12:00",
-title: "Гра тижня",
+title: "Тренінг з володіння пістолетом",
 description: "Після тренінгу новачки, зокрема діти, отримають базові навички безпечного поводження з пістолетом і потренуються влучно стріляти. Досвідчені учасники зможуть удосконалити навички у форматі Speed Shooting. Учасникам Pistol Day особливо сподобався електромеханічний стенд із мішенями «Дуель». Після практичної частини дорослі за бажанням зможуть зіграти в страйкбол у форматах CQB, Speedsoft і SpeedCQB. Для дітей будуть доступні CQB Junior та орбібольна гра. Участь у цих іграх — без доплати. За потреби окремо оплачується прокат спорядження.",
 image: "img/05.12.2026.png",
 link: "https://t.me/IPSC_ActionAir/4"
@@ -357,8 +212,8 @@ function renderAnnouncements() {
 listEl.replaceChildren();
 resetEl.hidden = selectedDate === null;
 titleEl.textContent = selectedDate
-? `Игры на ${formatDate(selectedDate)}`
-: "Ближайшие игры";
+? `Ігри на ${formatDate(selectedDate)}`
+: "Найближчі ігри";
 
 const visible = games
 .filter(game => selectedDate
@@ -371,7 +226,7 @@ a.date.localeCompare(b.date) || a.time.localeCompare(b.time)
 if (!visible.length) {
 const message = document.createElement("p");
 message.className = "muted";
-message.textContent = "На выбранную дату игр нет.";
+message.textContent = "На обрану дату ігор немає.";
 listEl.append(message);
 return;
 }
@@ -380,7 +235,7 @@ for (const game of visible) {
 const card = document.createElement("article");
 card.className = "card";
 
-const heading = document.createElement("h3");
+const heading = document.createElement("h1");
 heading.textContent = game.title;
 
 const details = document.createElement("p");
@@ -394,7 +249,7 @@ link.className = "link";
 link.href = game.link;
 link.target = "_blank";
 link.rel = "noopener noreferrer";
-link.textContent = "Умови та запис на гру";
+link.textContent = "Тут умови та запис на гру";
 
 const content = document.createElement("div");
 content.className = "card-content";

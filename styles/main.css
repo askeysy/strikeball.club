@@ -58,14 +58,14 @@ ul {
 
 .container {
   top: 10%;
-  padding-left: 15px;
-  padding-right: 15px;
-  margin-left: auto;
-  margin-right: auto;
+  /* padding-left: 15px; */
+  /* padding-right: 15px; */
+  /* margin-left: auto; */
+  /* margin-right: auto; */
   padding-top: 110px;
   padding-bottom: 20px;
-  width: calc(1360px + 30px);
-  max-width: 100%;
+  /* width: calc(1360px + 30px); */
+  /* max-width: 100%; */
   font-family: "CMU_Typewriter_Text_Bold", normal;
   font-size: 23px;
 }

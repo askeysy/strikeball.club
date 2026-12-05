@@ -1,0 +1,169 @@
+@import url(./fonts.css);
+@import url(./animations.css);
+@import url(./variables.css);
+@import url(../vendor/lenis/lenis.css);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  letter-spacing: -.011em;
+}
+
+		:root {
+color-scheme: dark;
+font-family: Arial, sans-serif;
+background: #111a17;
+color: #f2f5f0;
+}
+* { box-sizing: border-box; }
+
+body {
+margin: 0;
+padding: 24px 16px;
+background: #101714;
+color: #f2f5f0;
+font-family: Arial, sans-serif;
+}
+
+main { max-width: 600px; margin: auto; }
+h1 { margin-top: 0; }
+h2 { font-size: 20px; }
+
+.intro {
+margin: 0 0 24px;
+color: #b8c6bb;
+}
+
+.calendar, .card {
+padding: 16px;
+border: 1px solid #3b5541;
+border-radius: 14px;
+background: #1b2820;
+}
+
+.calendar-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+
+.calendar-header h2 {
+margin: 0;
+text-align: center;
+text-transform: capitalize;
+}
+
+.content h2 {
+margin: 0 0 20px; /* после названия */
+}
+
+.date {
+margin: 0 0 20px; /* после даты */
+}
+
+#Description {
+margin: 0 0 24px; /* перед кнопкой */
+}
+
+button {
+border: 1px solid #66816b;
+border-radius: 8px;
+background: #293d2f;
+color: white;
+cursor: pointer;
+font: inherit;
+}
+
+.nav { width: 40px; height: 40px; font-size: 24px; }
+
+.weekdays, .days {
+display: grid;
+grid-template-columns: repeat(7, minmax(0, 1fr));
+gap: 5px;
+text-align: center;
+}
+
+.weekdays {
+margin: 18px 0 8px;
+color: #b7c7ba;
+font-size: 13px;
+}
+
+.day {
+min-height: 56px;
+padding: 5px 2px;
+}
+
+.day.has-game { border-color: #b5e477; }
+.day.selected { background: #b5e477; color: #172017; }
+
+.dot { display: block; margin-top: 3px; font-size: 11px; }
+
+.section-header {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+margin: 24px 0 12px;
+}
+
+.section-header h2 { margin: 0; }
+.reset { padding: 8px 10px; }
+[hidden] { display: none !important; }
+
+.poster {
+display: block;
+width: 100%;
+max-width: 360px;
+aspect-ratio: 9 / 16;
+margin-bottom: 16px;
+border-radius: 10px;
+object-fit: cover;
+}
+
+.card { margin-bottom: 12px; }
+.card h3 { margin-top: 0; }
+.card p { line-height: 1.5; }
+
+.link {
+display: inline-block;
+padding: 10px 14px;
+border-radius: 8px;
+background: #b5e477;
+color: #172017;
+font-weight: bold;
+text-decoration: none;
+}
+
+.muted { color: #b7c7ba; }
+
+.card-content {
+display: flex;
+align-items: flex-start;
+gap: 16px;
+}
+
+.card-content .poster {
+width: 40%;
+max-width: 240px;
+flex-shrink: 0;
+margin-bottom: 0;
+}
+
+.card-text {
+flex: 1;
+min-width: 0;
+}
+
+@media (max-width: 560px) {
+.card-content {
+flex-direction: column;
+}
+
+.card-content .poster {
+width: 100%;
+max-width: 360px;
+}
+}
