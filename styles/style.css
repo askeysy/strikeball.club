@@ -365,3 +365,19 @@ display: flex;
   fill: currentColor;
   stroke: none;
 }
+
+.menu {
+  position: relative;
+  z-index: 20;
+}
+
+.menu-button {
+  position: relative;
+  z-index: 2;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-panel {
+  z-index: 1;
+}
