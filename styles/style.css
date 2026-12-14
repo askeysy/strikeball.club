@@ -407,7 +407,7 @@ height: 40px;
 html {
 scroll-behavior: auto;
 }
-
+}
 
 .menu-panel {
   grid-template-columns: minmax(0, 1fr);
@@ -434,4 +434,63 @@ scroll-behavior: auto;
   display: block;
   width: 100%;
 }
+
+/* Кнопка остаётся выше раскрытого списка */
+.menu {
+  position: relative;
+}
+
+.menu-button {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  bottom: auto;
+  left: auto;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(290px, calc(100vw - 40px));
+}
+
+.menu:not([open]) .menu-panel {
+  display: none;
+}
+
+.menu-panel a {
+  display: block;
+  width: 100%;
+}
+
+/* Видимость SVG-иконок соцсетей */
+.social__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  color: var(--text, #f3f1e8);
+}
+
+.social__links svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social__links .icon-fill {
+  fill: currentColor;
+  stroke: none;
 }
