@@ -145,11 +145,26 @@ aria-label="Welcome to the Strike Force Club — відкрити чат у Tele
 </div>
 <script>
   const menu = document.querySelector(".menu");
-  const menuButton = menu.querySelector(".menu-button");
+  const button = menu.querySelector(".menu-button");
+  const panel = menu.querySelector(".menu-panel");
 
-  menuButton.addEventListener("click", (event) => {
-    event.preventDefault();
-    menu.open = !menu.open;
+  function closeMenu() {
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+  }
+
+  button.addEventListener("click", () => {
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    button.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
   });
 </script>
 </body>
