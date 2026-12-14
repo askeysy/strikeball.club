@@ -32,12 +32,12 @@ color: inherit;
 }
 
 a:focus-visible,
-summary:focus-visible {
+button:focus-visible {
 outline: 2px solid var(--accent);
 outline-offset: 3px;
 }
 
-/* Страница */
+/* Страница без внешней прокрутки */
 
 .page {
 display: flex;
@@ -79,12 +79,16 @@ letter-spacing: 0.06em;
 text-decoration: none;
 }
 
-.brand img {
-display: block;
-width: clamp(38px, 7vh, 60px);
-height: clamp(38px, 7vh, 60px);
+.brand__mark {
+display: grid;
+width: 48px;
+height: 48px;
 flex: none;
-object-fit: contain;
+place-items: center;
+border: 1px solid var(--accent);
+border-radius: 50%;
+color: var(--accent);
+font-size: 32px;
 }
 
 .brand-accent {
@@ -94,79 +98,78 @@ color: var(--accent);
 /* Меню */
 
 .menu {
-  position: relative;
-  z-index: 20;
-  flex: none;
+position: relative;
+z-index: 20;
+flex: none;
 }
 
 .menu-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 44px;
-  padding: 9px 16px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: #253027;
-  color: var(--text);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+display: inline-flex;
+align-items: center;
+gap: 16px;
+min-height: 44px;
+padding: 9px 16px;
+border: 1px solid var(--border);
+border-radius: 999px;
+background: #253027;
+color: var(--text);
+font: inherit;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+touch-action: manipulation;
+-webkit-tap-highlight-color: transparent;
 }
 
 .menu-button[aria-expanded="true"] {
-  border-color: var(--accent);
+border-color: var(--accent);
 }
 
 .menu-button__icon {
-  display: grid;
-  gap: 4px;
+display: grid;
+gap: 4px;
 }
 
 .menu-button__icon span {
-  display: block;
-  width: 19px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
+display: block;
+width: 19px;
+height: 2px;
+border-radius: 2px;
+background: currentColor;
 }
 
 .menu-panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: min(290px, calc(100vw - 40px));
-  max-height: calc(100dvh - 90px);
-  overflow-y: auto;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: #202b22;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+position: absolute;
+top: calc(100% + 8px);
+right: 0;
+z-index: 1;
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+width: min(290px, calc(100vw - 40px));
+max-height: calc(100dvh - 90px);
+overflow-y: auto;
+padding: 8px;
+border: 1px solid var(--border);
+border-radius: 16px;
+background: #202b22;
+box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* Важно: display: grid не должен отменять атрибут hidden */
 .menu-panel[hidden] {
-  display: none;
+display: none;
 }
 
 .menu-panel a {
-  display: block;
-  padding: 12px 14px;
-  border-radius: 9px;
-  text-decoration: none;
+display: block;
+padding: 12px 14px;
+border-radius: 9px;
+text-decoration: none;
 }
 
 .menu-panel a:hover,
 .menu-panel a:focus-visible {
-  background: rgba(197, 228, 106, 0.13);
-  color: var(--accent);
+background: rgba(197, 228, 106, 0.13);
+color: var(--accent);
 }
 
 /* Главный блок */
@@ -177,7 +180,8 @@ display: flex;
 align-items: center;
 flex: 1 1 auto;
 min-height: 0;
-overflow: hidden;
+overflow-y: auto;
+overflow-x: hidden;
 padding: 12px clamp(20px, 8vw, 120px);
 }
 
@@ -292,7 +296,7 @@ width: 1px;
 height: 100%;
 }
 
-/* Подвал */
+/* Подвал и соцсети */
 
 .site-footer {
 display: flex;
@@ -304,14 +308,17 @@ padding: clamp(12px, 2vh, 28px) clamp(20px, 5vw, 80px);
 border-top: 1px solid var(--border);
 }
 
+.contact,
+.social {
+min-width: 0;
+}
+
 .contact__numbers {
-display: flex;
-flex-wrap: wrap;
-gap: 8px 22px;
-margin-top: 10px;
+margin-top: 8px;
 }
 
 .contact__numbers a {
+font-size: 16px;
 text-decoration: none;
 }
 
@@ -326,58 +333,118 @@ gap: 8px;
 margin-top: 8px;
 }
 
-display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
 .social__links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text);
-  text-decoration: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 40px;
+height: 40px;
+flex: 0 0 40px;
+border: 1px solid var(--border);
+border-radius: 10px;
+color: var(--text);
+text-decoration: none;
 }
 
 .social__links a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+border-color: var(--accent);
+color: var(--accent);
 }
 
 .social__links svg {
-  display: block;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+display: block;
+width: 22px;
+height: 22px;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
 }
 
 .social__links .icon-fill {
-  fill: currentColor;
-  stroke: none;
+fill: currentColor;
+stroke: none;
 }
 
-.menu {
-  position: relative;
-  z-index: 20;
+/* На телефоне — ровно три значка в строке */
+
+@media (max-width: 600px) {
+.site-header {
+padding-right: 20px;
+padding-left: 20px;
+}
+
+.brand {
+gap: 8px;
+font-size: 13px;
+}
+
+.brand__mark {
+width: 38px;
+height: 38px;
+font-size: 26px;
 }
 
 .menu-button {
-  position: relative;
-  z-index: 2;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+gap: 8px;
+padding: 8px 12px;
+font-size: 14px;
 }
 
-.menu-panel {
-  z-index: 1;
+.hero__decoration {
+right: -100px;
+width: 300px;
+opacity: 0.18;
+}
+
+.site-footer {
+align-items: flex-start;
+padding: 12px 20px;
+}
+
+.contact__numbers a {
+font-size: 14px;
+}
+
+.social {
+width: 136px;
+flex: 0 0 136px;
+}
+
+.social__links {
+display: grid;
+grid-template-columns: repeat(3, 40px);
+gap: 8px;
+}
+}
+
+/* Очень узкие экраны: подвал остаётся доступным */
+
+@media (max-width: 360px) {
+.site-footer {
+gap: 10px;
+padding-right: 12px;
+padding-left: 12px;
+}
+
+.social {
+width: 112px;
+flex-basis: 112px;
+}
+
+.social__links {
+grid-template-columns: repeat(3, 32px);
+}
+
+.social__links a {
+width: 32px;
+height: 32px;
+flex-basis: 32px;
+}
+
+.social__links svg {
+width: 19px;
+height: 19px;
+}
 }
