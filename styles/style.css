@@ -407,7 +407,7 @@ height: 40px;
 html {
 scroll-behavior: auto;
 }
-}
+
 
 .menu-panel {
   grid-template-columns: minmax(0, 1fr);
@@ -433,4 +433,5 @@ scroll-behavior: auto;
 .menu-panel a {
   display: block;
   width: 100%;
+}
 }
