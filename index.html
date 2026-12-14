@@ -143,5 +143,14 @@ aria-label="Welcome to the Strike Force Club — відкрити чат у Tele
 </div>
 </footer>
 </div>
+<script>
+  const menu = document.querySelector(".menu");
+  const menuButton = menu.querySelector(".menu-button");
+
+  menuButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    menu.open = !menu.open;
+  });
+</script>
 </body>
 </html>
