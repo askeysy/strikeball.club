@@ -417,3 +417,20 @@ scroll-behavior: auto;
   display: block;
   width: 100%;
 }
+
+.menu-button {
+  position: relative;
+  z-index: 21;
+}
+
+.menu-panel {
+  top: calc(100% + 8px);
+  bottom: auto;
+  z-index: 20;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.menu-panel a {
+  display: block;
+  width: 100%;
+}
