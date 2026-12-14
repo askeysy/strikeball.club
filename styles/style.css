@@ -408,3 +408,12 @@ html {
 scroll-behavior: auto;
 }
 }
+
+.menu-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.menu-panel a {
+  display: block;
+  width: 100%;
+}
