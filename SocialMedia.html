@@ -1,157 +1,305 @@
+
 <!DOCTYPE html>
 <html lang="uk">
-	<head>
-		<meta charset="UTF-8">
-		
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101611">
 
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-		<meta name="description" content="Страйкбольний клуб Дніпра.">
-		<meta name="description" content="Страйкбол в Дніпрі">
-		<meta name="description" content="CQB Speedsoft IPSC">
-  <title>SFC/Соцмережі</title>
-<link rel="stylesheet" href="styles/main.css">
+  <title>Соціальні мережі — Strike Force Club</title>
+  <meta name="description" content="Слідкуйте за Strike Force Club у соціальних мережах: новини, фото, відео та події клубу.">
 
-		<script src="vendor/gsap/gsap.min.js" defer></script>
-		<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-		<script src="vendor/lenis/lenis.min.js" defer></script>
-
-		<script src="scripts/app.js" defer></script>
-  <style>
-  
-<!--     body{
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      min-height:100vh;
-      padding:20px;
-    } -->
-
-  </style>
+  <link rel="icon" href="img/Logo.png">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/social-media.css">
 </head>
 
 <body>
-
-	<header class="header-top">
-			<div class="top-line">
-				<div class="top-line__left">
-					<a href="index.html" class="logo">
-						<img src="img/logo.png" alt="Alt">
-					</a>
-				</div>
-				<div class="top-line__center">
-					<ul>
-						<li><a href="tel:+38(077)776-25-45" class="top-mnu">380 777 762 545</a></li>
-						<li><a href="tel:+38(077)754-57-62" class="top-mnu">380 777 545 762</a></li>
-					</ul>
-				</div>
-				<div class="top-line__right">
-					<div class="mnu-button">
-						<button class="mnu-button__menu">
-							<span>
-							</span>
-							<span>
-							</span>
-						</button>
-					</div>
-					<div class="main-menu-background">
-					</div>
-					<div class="main-menu">
-						<nav class="main-menu__inner">
-							<ul>
-								<li><a href="AboutUs.html" data-text="Про клуб">Про клуб<span></span></a></li>
-								<li><a href="SocialMedia.html" data-text="Наші соцмережі">Наші соцмережі</span></a></li>
-								<!-- <li><a href="https://forms.gle/YSXNUU3yCzW695LC8"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li> -->
-								<li><a href="registry.html"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li>
-								<li><a href="price.html" data-text="ЦІНИ">ЦІНИ<span></span></a></li>
-								<li><a href="events.html" data-text="Календар ігор">Календар ігор<span></span></a></li>
-								<li><a href="promotions.html" data-text="АКЦІЇ">АКЦІЇ<span></span></a></li>
-								<!-- <li><a href="rules.html" data-text="Правила клубу">Правила клубу<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="IPSC">IPSC<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="GYM">GYM<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="Тир">Тир<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="Медіа звіти">Медіа звіти<span></span></a></li> -->
-								<li><a href="shop.html" data-text="Магазин">Магазин<span></span></a></li>
-								<li><a href="repair.html" data-text="Майстерня">Майстерня<span></span></a></li>
-							</ul>
-						</nav>
-					</div>
-				</div>
-			</div>
-		</header>
-
   <div class="page">
 
-    <div class="card">
-      <div>
-        <div class="title">Facebook</div>
-        <div class="desc">
-          Публічна сторінка з анонсами івентів та медіа звітами.
-        </div>
-      </div>
-      <a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank" class="btn">Go to page</a>
-    </div>
+    <!-- ШАПКА — структура як у price.html -->
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="img/Logo.png" alt="Strike Force Club">
+        <span>STRIKE FORCE CLUB</span>
+      </a>
 
-    <div class="card">
-      <div>
-        <div class="title">YouTube</div>
-        <div class="desc">
-          Відео з ігор, стріми та огляди спорядження.
-        </div>
-      </div>
-      <a href="https://www.youtube.com/@SFC.Airsoft" target="_blank" class="btn">Whatch now</a>
-    </div>
+      <div class="menu">
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Відкрити меню"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span class="menu-button__text">Меню</span>
+          <span class="menu-button__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
 
-    <div class="card">
-      <div>
-        <div class="title">Instagram</div>
-        <div class="desc">
-          Тизери, фото.
-        </div>
+        <nav class="menu-panel" id="site-menu" aria-label="Основна навігація" hidden>
+          <a href="index.html">Головна</a>
+          <a href="AboutUs.html">Про клуб</a>
+          <a href="events.html">Події</a>
+          <a href="price.html">Ціни</a>
+          <a href="promotions.html">Акції</a>
+          <a href="shop.html">Магазин</a>
+          <a href="workshop.html">Майстерня</a>
+          <a href="SocialMedia.html">Соціальні мережі</a>
+        </nav>
       </div>
-      <a href="https://www.instagram.com/strikeforceclub" target="_blank" class="btn">View profile</a>
-    </div>
+    </header>
 
-    <div class="card">
-      <div>
-        <div class="title">Telegram</div>
-        <div class="desc">
-          Тут новини клубу та анонси ігор. В чаті ми обговорюємо різні теми.
-        </div>
-      </div>
-      <a href="https://t.me/+KMU1KejjlJo0YTZi" target="_blank" class="btn">Join channel</a>
-    </div>
+    <!-- ОСНОВНИЙ ВМІСТ -->
+    <main class="social-main">
+      <section class="social-section">
 
-    <div class="card">
-      <div>
-        <div class="title">TikTok</div>
-        <div class="desc">
-          Стріми, тизери, фото.
+        <div class="social-heading">
+          <p class="social-kicker">STRIKE FORCE CLUB</p>
+          <h1>МИ У СОЦІАЛЬНИХ МЕРЕЖАХ</h1>
+          <p class="social-intro">
+            Будь на зв’язку з клубом! Новини, фото, відео, анонси ігрових подій
+            та найцікавіше з життя Strike Force Club.
+          </p>
         </div>
-      </div>
-      <a href="https://www.tiktok.com/@strikeforceclub" target="_blank" class="btn">Have fun</a>
-    </div>
 
-    <div class="card">
-      <div>
-        <div class="title">Google</div>
-        <div class="desc">
-          Прокласти маршрут, додати свої фото/відео, залишити відгук.
+        <div class="social-grid">
+
+          <!-- FACEBOOK -->
+          <a class="social-card social-card--facebook"
+             href="https://www.facebook.com/profile.php?id=61591764995091"
+             target="_blank" rel="noopener noreferrer">
+            <div class="social-card__top">
+              <div class="social-card__icon social-card__icon--facebook" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z"/>
+                </svg>
+              </div>
+              <span class="social-card__category">СПІЛЬНОТА</span>
+            </div>
+            <div class="social-card__body">
+              <h2>Facebook</h2>
+              <p>Новини клубу, анонси заходів та спілкування з гравцями.</p>
+            </div>
+            <span class="social-card__action">Go to page <span>↗</span></span>
+          </a>
+
+          <!-- YOUTUBE -->
+          <a class="social-card social-card--youtube"
+             href="https://www.youtube.com/@SFC.Airsoft"
+             target="_blank" rel="noopener noreferrer">
+            <div class="social-card__top">
+              <div class="social-card__icon social-card__icon--youtube" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+                </svg>
+              </div>
+              <span class="social-card__category">ВІДЕО</span>
+            </div>
+            <div class="social-card__body">
+              <h2>YouTube</h2>
+              <p>Відео з ігор, огляди, цікаві моменти та атмосфера клубу.</p>
+            </div>
+            <span class="social-card__action">Watch now <span>↗</span></span>
+          </a>
+
+          <!-- INSTAGRAM -->
+          <a class="social-card social-card--instagram"
+             href="https://www.instagram.com/strikeforceclub"
+             target="_blank" rel="noopener noreferrer">
+            <div class="social-card__top">
+              <div class="social-card__icon social-card__icon--instagram" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle class="icon-dot" cx="18" cy="6" r="1"/>
+                </svg>
+              </div>
+              <span class="social-card__category">ФОТО ТА STORIES</span>
+            </div>
+            <div class="social-card__body">
+              <h2>Instagram</h2>
+              <p>Фотографії, короткі відео та яскраві моменти з життя клубу.</p>
+            </div>
+            <span class="social-card__action">View profile <span>↗</span></span>
+          </a>
+
+          <!-- TELEGRAM -->
+          <a class="social-card social-card--telegram"
+             href="https://t.me/+7k0w0xpc4kkwMjZi"
+             target="_blank" rel="noopener noreferrer">
+            <div class="social-card__top">
+              <div class="social-card__icon social-card__icon--telegram" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 3 2.8 10.4c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 6c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8L24 4.4C24.3 3.1 23.5 2.5 22 3ZM8.2 13.1l10.7-6.8c.5-.3.9-.1.5.2l-8.8 8-.3 3.4-2.1-4.8Z"/>
+                </svg>
+              </div>
+              <span class="social-card__category">КАНАЛ КЛУБУ</span>
+            </div>
+            <div class="social-card__body">
+              <h2>Telegram</h2>
+              <p>Оперативна інформація, оголошення та важливі повідомлення.</p>
+            </div>
+            <span class="social-card__action">Join channel <span>↗</span></span>
+          </a>
+
+          <!-- TIKTOK -->
+          <a class="social-card social-card--tiktok"
+             href="https://www.tiktok.com/@strikeforceclub"
+             target="_blank" rel="noopener noreferrer">
+            <div class="social-card__top">
+              <div class="social-card__icon social-card__icon--tiktok" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.4v9.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.2 1.8 4 4.2 4.2v1Z"/>
+                </svg>
+              </div>
+              <span class="social-card__category">SHORT VIDEO</span>
+            </div>
+            <div class="social-card__body">
+              <h2>TikTok</h2>
+              <p>Динамічні відео, емоції, моменти з ігор та розваги.</p>
+            </div>
+            <span class="social-card__action">Have fun <span>↗</span></span>
+          </a>
+
+          <!-- GOOGLE MAPS -->
+          <a class="social-card social-card--google"
+             href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7"
+             target="_blank" rel="noopener noreferrer">
+            <div class="social-card__top">
+              <div class="social-card__icon social-card__icon--google" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+                </svg>
+              </div>
+              <span class="social-card__category">ЯК НАС ЗНАЙТИ</span>
+            </div>
+            <div class="social-card__body">
+              <h2>Google Maps</h2>
+              <p>Наше місцезнаходження, маршрут та інформація для відвідувачів.</p>
+            </div>
+            <span class="social-card__action">See on map <span>↗</span></span>
+          </a>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- ФУТЕР — структура як у price.html -->
+    <footer class="site-footer">
+      <div class="contact">
+        <div class="footer-label">Зв’язатися з нами</div>
+        <div class="contact__numbers">
+          <a href="tel:+380777762545">0 777 762 545</a>
+          <a href="tel:+380777545762">0 777 545 762</a>
         </div>
       </div>
-      <a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank" class="btn">See on map</a>
-    </div>
+
+      <div class="social">
+        <div class="footer-label">Ми на зв’язку</div>
+        <div class="social__links">
+
+          <a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7"
+             target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://t.me/+7k0w0xpc4kkwMjZi"
+             target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 3 2.8 10.4c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 6c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8L24 4.4C24.3 3.1 23.5 2.5 22 3Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/strikeforceclub"
+             target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="18" cy="6" r="1"/>
+            </svg>
+          </a>
+
+          <a href="https://www.youtube.com/@SFC.Airsoft"
+             target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.tiktok.com/@strikeforceclub"
+             target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.4v9.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.2 1.8 4 4.2 4.2v1Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=61591764995091"
+             target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+    </footer>
 
   </div>
-<footer class="footer-line-index">
-			<a href="tel:+38(077)776-25-45"><ion-icon size="large" name="call"></ion-icon></a>
-			<a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank"><img src="img/pin.png" alt="Alt"></a>
-			<a href="https://www.youtube.com/@SFC.Airsoft" target="_blank"><ion-icon size="large" name="logo-youtube"></ion-icon></a>
-			<a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank"><ion-icon size="large" name="logo-facebook"></ion-icon></a>
-			<a href="https://www.tiktok.com/@strikeforceclub" target="_blank"><ion-icon size="large" name="logo-tiktok"></ion-icon></a>
-			<a href="https://www.instagram.com/strikeforceclub" target="_blank"><ion-icon size="large" name="logo-instagram"></ion-icon></a>
-		</footer>
 
-		<script  type = "module"  src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js " > </script> 
-		<script nomodule src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js " >   </script>
+  <!-- СКРИПТ МЕНЮ -->
+  <script>
+    (() => {
+      const menu = document.querySelector(".menu");
+      const button = document.querySelector(".menu-button");
+      const panel = document.querySelector("#site-menu");
+
+      if (!menu || !button || !panel) return;
+
+      function closeMenu() {
+        panel.hidden = true;
+        menu.classList.remove("is-open");
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", "Відкрити меню");
+      }
+
+      function openMenu() {
+        panel.hidden = false;
+        menu.classList.add("is-open");
+        button.setAttribute("aria-expanded", "true");
+        button.setAttribute("aria-label", "Закрити меню");
+      }
+
+      // Закрите меню при кожному завантаженні сторінки
+      closeMenu();
+
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (panel.hidden) {
+          openMenu();
+        } else {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target)) closeMenu();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+
+      panel.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+    })();
+  </script>
+
 </body>
 </html>
