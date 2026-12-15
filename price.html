@@ -1,221 +1,466 @@
+
 <!DOCTYPE html>
 <html lang="uk">
-	<head>
-		<meta charset="UTF-8">
-		
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101611">
 
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-		<meta name="description" content="Страйкбольний клуб Дніпра.">
-		<meta name="description" content="Страйкбол в Дніпрі">
-		<meta name="description" content="CQB Speedsoft IPSC">
-		
-		<title>SFC/Ціни</title>
+    <title>Ціни Strike Force Club — страйкбол у Дніпрі</title>
 
-		<link rel="stylesheet" href="styles/main.css">
+    <meta name="description"
+        content="Ціни Strike Force Club у Дніпрі. Страйкбол, оренда зброї, захисного спорядження та ігрового сектора. Спеціальні тарифи для постійних гравців, резидентів клубу та військовослужбовців.">
 
-		<script src="vendor/gsap/gsap.min.js" defer></script>
-		<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-		<script src="vendor/lenis/lenis.min.js" defer></script>
+    <link rel="icon" href="img/Logo.png" type="image/png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/price.css">
+</head>
 
-		<script src="scripts/app.js" defer></script>
-	</head>
+<body>
+<div class="page price-page">
 
-	<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <a class="brand" href="index.html"
+           aria-label="Strike Force Club — головна">
+            <img src="img/Logo.png" alt="Логотип Strike Force Club">
+            <span>STRIKE FORCE <span class="brand-accent">CLUB</span></span>
+        </a>
 
-		<div class="pattern"></div>
+        <div class="menu">
+            <button
+                class="menu-button"
+                type="button"
+                aria-label="Відкрити меню"
+                aria-expanded="false"
+                aria-controls="site-menu"
+            >
+                <span class="menu-button__text">Меню</span>
+                <span class="menu-button__icon" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+            </button>
 
-		<header class="header-top">
-			<div class="top-line">
-				<div class="top-line__left">
-					<a href="index.html" class="top-mnu">
-						<img src="img/logo.png" alt="Alt">
-					</a>
-				</div>
-				<div class="top-line__center">
-					<ul>
-						<li><a href="tel:+38(077)776-25-45" class="top-mnu">380 777 762 545</a></li>
-						<li><a href="tel:+38(077)754-57-62" class="top-mnu">380 777 545 762</a></li>
-					</ul>
-				</div>
-				<div class="top-line__right">
-					<div class="mnu-button">
-						<button class="mnu-button__menu">
-							<span>
-							</span>
-							<span>
-							</span>
-						</button>
-					</div>
-					<div class="main-menu-background">
-					</div>
-					<div class="main-menu">
-						<nav class="main-menu__inner">
-							<ul>
-								<li><a href="AboutUs.html" data-text="Про клуб">Про клуб<span></span></a></li>
-								<li><a href="SocialMedia.html" data-text="Наші соцмережі">Наші соцмережі</span></a></li>
-								<!-- <li><a href="https://forms.gle/YSXNUU3yCzW695LC8"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li> -->
-								<li><a href="registry.html"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li>
-								<li><a href="price.html" data-text="ЦІНИ">ЦІНИ<span></span></a></li>
-								<li><a href="events.html" data-text="Календар ігор">Календар ігор<span></span></a></li>
-								<li><a href="promotions.html" data-text="АКЦІЇ">АКЦІЇ<span></span></a></li>
-								<!-- <li><a href="rules.html" data-text="Правила клубу">Правила клубу<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="IPSC">IPSC<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="GYM">GYM<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="Тир">Тир<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="Медіа звіти">Медіа звіти<span></span></a></li> -->
-								<li><a href="shop.html" data-text="Магазин">Магазин<span></span></a></li>
-								<li><a href="repair.html" data-text="Майстерня">Майстерня<span></span></a></li>
-							</ul>
-						</nav>
-					</div>
-				</div>
-			</div>
-		</header>
-		
-		<body>
-			<style>
-			
-		  /* TABLE */
-  .table-wrapper {
-	
-    position: relative;
-	padding-top: 150px;
-	padding-left: 20px;
-	padding-right: 20px;
-    z-index: 5;
-    overflow-x: auto;
-  }
+            <nav class="menu-panel" id="site-menu"
+                 aria-label="Основна навігація" hidden>
+                <a href="AboutUs.html">Про клуб</a>
+                <a href="events.html">Календар ігор</a>
+                <a href="price.html" aria-current="page">Ціни</a>
+                <a href="promotions.html">Акції</a>
+                <a href="shop.html">Магазин</a>
+                <a href="workshop.html">Майстерня</a>
+                <a href="SocialMedia.html">Наші соцмережі</a>
+            </nav>
+        </div>
+    </header>
 
-  .price-table {
-    width: 100%;
-    min-width: 250px;
-    border-collapse: collapse;
-    background: rgba(10,10,10,.88);
-    border: 2px solid #ff1a1a;
-    box-shadow:
-        12px rgba(255,,,.35),
-        30px rgba(255,,,.12),
-      inset   15px rgba(255,,,.08);
-    animation: pulseGlow 2s infinite alternate;
-    backdrop-filter: blur(4px);
-  }
+    <!-- MAIN -->
+    <main class="price-main">
 
-  .price-table th {
-  
-    background: linear-gradient(90deg, #111, #550000);
-    color: #ff4d4d;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: 16px;
-    border: 1px solid #ff3333;
-    font-size: 15px;
-    text-shadow:   8px rgba(255,,,.8);
-  }
+        <section class="price-content">
 
-  .price-table td {
-    padding: 14px;
-    text-align: center;
-    border: 1px solid rgba(255,,,.2);
-    color: #f2f2f2;
-    font-size: 15px;
-  }
+            <!-- TITLE -->
+            <div class="price-heading">
+                <div>
+                    <p class="eyebrow">Strike Force Club · Дніпро</p>
 
-  .price-table td:first-child {
-    text-align: left;
-    padding-left: 18px;
-  }
+                    <h1>
+                        ЦІНИ ТА
+                        <span>ПОСЛУГИ.</span>
+                    </h1>
+                </div>
 
-  .price-table tbody tr:nth-child(even) {
-    background: rgba(255,,,.05);
-  }
+                <div class="price-heading__note">
+                    <span class="price-heading__note-icon">₴</span>
+                    <span>ОБИРАЙ СВІЙ ФОРМАТ ГРИ</span>
+                </div>
+            </div>
 
-  .price-table tbody tr:hover {
-    background: rgba(255,,,.14);
-    transition: .25s ease;
-  }
-  </style>
-  <!-- Table -->
-	<div class="table-wrapper">
-		<table class="price-table">
-			<thead>
-				<tr>
-					<th>Товар, послуга</th>
-					<th>Ціна</th>
-					<th>Ціна для резидентів</th>
-					<th>МО, МВС, МНС</th>
-				</tr>
-			</thead>
+            <!-- PRICE TABLE -->
+            <div class="price-table-wrapper">
 
-			<tbody>
-				<tr>
-					<td>Страйкбол, час не обмежений</td>
-					<td>400</td>
-					<td>300</td>
-					<td>150</td>
-				</tr>
-		
-				<tr>
-					<td>Прокат зброї з трасерною підсвіткою</td>
-					<td>300</td>
-					<td>200</td>
-					<td>100</td>
-				</tr>
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th class="price-table__service">
+                                Послуга
+                            </th>
 
-				<!-- <tr class="BigScreen">
-					<td>Прокат окулярів, маски, бронежилета</td>
-					<td>безкоштовно</td>
-					<td>безкоштовно</td>
-				</tr> -->
-				<tr>
-					<td>Прокат окулярів, маски, бронежилета</td>
-					<td>0</td>
-					<td>0</td>
-					<td>0</td>
-				</tr>
-		
-		<tr>
-          <td>Трасерні кулі, бункерний магазин (350 од.)</td>
-          <td>120</td>
-          <td>100</td>
-		  <td>100</td>
-        </tr>
-		
-		<tr>
-          <td>Трасерні кулі, 2000 од.</td>
-          <td>500</td>
-          <td>450</td>
-		  <td>450</td>
-        </tr>
-		
-		<tr>
-          <td>Трасерні кулі, 5000 од.</td>
-          <td>1100</td>
-          <td>1050</td>
-		  <td>1050</td>
-        </tr>
-		
-		<tr>
-          <td>ОРЕНДА СЕКТОРА (на 12 гравців), час не обмежений</td>
-          <td>4000</td>
-          <td>3000</td>
-		  <td>1500</td>
-        </tr>
-		
-      </tbody>
-    </table>
-  </div>
+                            <th>
+                                <span class="price-category">
+                                    <span class="price-category__dot"></span>
+                                    Загальна
+                                </span>
+                                <span class="price-category__subtitle">
+                                    Стандартний тариф
+                                </span>
+                            </th>
+
+                            <th class="price-table__resident">
+                                <span class="price-category">
+                                    <span class="price-category__dot"></span>
+                                    Резиденти
+                                </span>
+                                <span class="price-category__subtitle">
+                                    Постійні гравці клубу
+                                </span>
+                            </th>
+
+                            <th class="price-table__special">
+                                <span class="price-category">
+                                    <span class="price-category__dot"></span>
+                                    Пільговий тариф
+                                </span>
+                                <span class="price-category__subtitle">
+                                    ЗСУ · НПУ · ДСНС · НГУ
+                                </span>
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td class="price-table__service">
+                                <span class="price-item__name">
+                                    Страйкбол
+                                </span>
+                                <span class="price-item__description">
+                                    Час не обмежений
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="price-value">400</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__resident">
+                                <span class="price-value">300</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__special">
+                                <span class="price-value">150</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="price-table__service">
+                                <span class="price-item__name">
+                                    Прокат зброї
+                                </span>
+                                <span class="price-item__description">
+                                    З трасерною підсвіткою
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="price-value">300</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__resident">
+                                <span class="price-value">200</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__special">
+                                <span class="price-value">100</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="price-table__service">
+                                <span class="price-item__name">
+                                    Захисне спорядження
+                                </span>
+                                <span class="price-item__description">
+                                    Окуляри, маска, бронежилет
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="price-value price-value--free">0</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__resident">
+                                <span class="price-value price-value--free">0</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__special">
+                                <span class="price-value price-value--free">0</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="price-table__service">
+                                <span class="price-item__name">
+                                    Оренда сектора
+                                </span>
+                                <span class="price-item__description">
+                                    На 12 гравців · Час не обмежений
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="price-value">4000</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__resident">
+                                <span class="price-value">3000</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+
+                            <td class="price-table__special">
+                                <span class="price-value">1500</span>
+                                <span class="price-currency">₴</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="price-table__service">
+                                <span class="price-item__name">
+                                    Страйкбольні кулі
+                                </span>
+                                <span class="price-item__description">
+                                    Асортимент та вартість уточнюйте на місці
+                                </span>
+                            </td>
+
+                            <td class="price-table__on-request" colspan="3">
+                                УТОЧНЮЙТЕ В КЛУБІ
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- MOBILE PRICE CARDS -->
+            <div class="price-mobile">
+
+                <div class="price-mobile__categories">
+                    <div class="price-mobile__category">
+                        <span class="price-category__dot"></span>
+                        Загальна
+                    </div>
+
+                    <div class="price-mobile__category">
+                        <span class="price-category__dot"></span>
+                        Резиденти
+                    </div>
+
+                    <div class="price-mobile__category">
+                        <span class="price-category__dot"></span>
+                        Пільгова
+                    </div>
+                </div>
+
+                <article class="price-card">
+                    <div class="price-card__title">
+                        <strong>Страйкбол</strong>
+                        <span>Час не обмежений</span>
+                    </div>
+
+                    <div class="price-card__prices">
+                        <div><span>400</span><small>₴</small></div>
+                        <div><span>300</span><small>₴</small></div>
+                        <div><span>150</span><small>₴</small></div>
+                    </div>
+                </article>
+
+                <article class="price-card">
+                    <div class="price-card__title">
+                        <strong>Прокат зброї</strong>
+                        <span>З трасерною підсвіткою</span>
+                    </div>
+
+                    <div class="price-card__prices">
+                        <div><span>300</span><small>₴</small></div>
+                        <div><span>200</span><small>₴</small></div>
+                        <div><span>100</span><small>₴</small></div>
+                    </div>
+                </article>
+
+                <article class="price-card">
+                    <div class="price-card__title">
+                        <strong>Захисне спорядження</strong>
+                        <span>Окуляри, маска, бронежилет</span>
+                    </div>
+
+                    <div class="price-card__prices">
+                        <div><span>0</span><small>₴</small></div>
+                        <div><span>0</span><small>₴</small></div>
+                        <div><span>0</span><small>₴</small></div>
+                    </div>
+                </article>
+
+                <article class="price-card">
+                    <div class="price-card__title">
+                        <strong>Оренда сектора</strong>
+                        <span>На 12 гравців · Час не обмежений</span>
+                    </div>
+
+                    <div class="price-card__prices">
+                        <div><span>4000</span><small>₴</small></div>
+                        <div><span>3000</span><small>₴</small></div>
+                        <div><span>1500</span><small>₴</small></div>
+                    </div>
+                </article>
+
+                <article class="price-card price-card--balls">
+                    <div class="price-card__title">
+                        <strong>Страйкбольні кулі</strong>
+                        <span>Асортимент та вартість уточнюйте на місці</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- NOTES -->
+            <div class="price-notes">
+
+                <div class="price-note">
+                    <span class="price-note__icon">i</span>
+                    <p>
+                        Страйкбольні кулі — асортимент та актуальну
+                        вартість уточнюйте безпосередньо в клубі.
+                    </p>
+                </div>
+
+                <a class="price-promo" href="promotions.html">
+                    <span class="price-promo__icon">↗</span>
+
+                    <span class="price-promo__text">
+                        <strong>Слідкуйте за акціями!</strong>
+                        <small>
+                            Робіть свої витрати комфортнішими
+                            разом зі Strike Force Club.
+                        </small>
+                    </span>
+
+                    <span class="price-promo__arrow">→</span>
+                </a>
+
+            </div>
+
+            <p class="price-legal">
+                * Пільгові тарифи призначені для представників
+                Збройних Сил України, Національної поліції України,
+                Державної служби України з надзвичайних ситуацій
+                та Національної гвардії України.
+            </p>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="contact">
+            <span class="footer-label">Зв’язатися з нами</span>
+
+            <div class="contact__numbers">
+                <a href="tel:+380777762545">0 777 762 545</a>
+                <a href="tel:+380777545762">0 777 545 762</a>
+            </div>
+        </div>
+
+        <div class="social">
+            <span class="footer-label">Ми на зв’язку</span>
+
+            <div class="social__links">
+
+                <a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7"
+                   aria-label="Google Maps" title="Google Maps">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                </a>
+
+                <a href="https://t.me/+7k0w0xpc4kkwMjZi"
+                   aria-label="Telegram" title="Telegram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m21 3-3.6 17-5.5-4.1-2.8 2.7.5-4.5L20.2 4.1 7.5 13.4 3 12l18-9Z"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.instagram.com/strikeforceclub"
+                   aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle class="icon-fill" cx="17.5" cy="6.5" r="1"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.youtube.com/@SFC.Airsoft"
+                   aria-label="YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="4"/>
+                        <path d="m10 9 5 3-5 3V9Z"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.tiktok.com/@strikeforceclub"
+                   aria-label="TikTok" title="TikTok">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 3v11.2a4.2 4.2 0 1 1-3.8-4.2"/>
+                        <path d="M14 3c.4 3 2.3 4.7 5.2 5V11c-2 0-3.8-.7-5.2-2"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.facebook.com/profile.php?id=61591764995091"
+                   aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.5 21v-8h2.8l.5-3.3h-3.3V8c0-1 .4-1.7 1.8-1.7H19V3.4a21 21 0 0 0-2.5-.2c-2.6 0-4.3 1.6-4.3 4.5v2H9.5V13h2.7v8"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+
+    </footer>
 </div>
 
-		<footer class="footer-line">
-			<a href="tel:+38(077)776-25-45"><ion-icon size="large" name="call"></ion-icon></a>
-			<a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank"><img src="img/pin.png" alt="Alt"></a>
-			<a href="https://www.youtube.com/@SFC.Airsoft" target="_blank"><ion-icon size="large" name="logo-youtube"></ion-icon></a>
-			<a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank"><ion-icon size="large" name="logo-facebook"></ion-icon></a>
-			<a href="https://www.tiktok.com/@strikeforceclub" target="_blank"><ion-icon size="large" name="logo-tiktok"></ion-icon></a>
-			<a href="https://www.instagram.com/strikeforceclub" target="_blank"><ion-icon size="large" name="logo-instagram"></ion-icon></a>
-		</footer>
+<!-- MENU SCRIPT -->
+<script>
+const menu = document.querySelector(".menu");
+const button = menu.querySelector(".menu-button");
+const panel = menu.querySelector(".menu-panel");
 
-		<script  type = "module"  src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js " > </script> 
-		<script nomodule src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js " >   </script>
-	</body>
+function closeMenu() {
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+}
+
+button.addEventListener("click", () => {
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    button.setAttribute("aria-expanded", String(willOpen));
+});
+
+document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) {
+        closeMenu();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeMenu();
+        button.focus();
+    }
+});
+</script>
+
+</body>
 </html>
