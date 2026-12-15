@@ -1,181 +1,325 @@
+
 <!DOCTYPE html>
 <html lang="uk">
-	<head>
-		<meta charset="UTF-8">
-		
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101611">
 
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-		<meta name="description" content="Организація игор у страйкбол в Дніпрі для новачків та гравців з досвідом. Сучасні полігони, прокат спорядження та приводів, проведення корпоративів та днів народження.">
-		<meta name="description" content="Страйкбол в Дніпрі">
-		<meta name="description" content="Замовляйте тактичну гру страйкбол в Дніпрі для дорослих і дітей. Отримайте незабутні емоції в страйкбольному клубі в Дніпрі">
-		<title>SFC/Ігри</title>
+    <title>Календар страйкбольних ігор та тренувань у Дніпрі | Strike Force Club</title>
 
-		
-		<link rel="stylesheet" href="styles/main.css">
-		<link rel="stylesheet" href="styles/events.css">
+    <meta name="description"
+        content="Календар страйкбольних ігор і тактичних тренувань у Дніпрі від Strike Force Club. Обирайте дату, переглядайте анонси, сценарії ігор та реєструйтеся на події клубу.">
 
-		<script src="vendor/gsap/gsap.min.js" defer></script>
-		<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-		<script src="vendor/lenis/lenis.min.js" defer></script>
+    <meta name="keywords"
+        content="страйкбол Дніпро, страйкбольні ігри Дніпро, календар страйкболу, тактичні тренування Дніпро, CQB, Speedsoft, страйкбольний клуб">
 
-		<script src="scripts/app.js" defer></script>
-		
+    <link rel="icon" href="img/Logo.png" type="image/png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/events.css">
+</head>
 
-	</head>
+<body>
+<div class="page events-page">
 
-	<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <a class="brand" href="index.html"
+           aria-label="Strike Force Club — головна">
+            <img src="img/Logo.png" alt="Логотип Strike Force Club">
+            <span>STRIKE FORCE <span class="brand-accent">CLUB</span></span>
+        </a>
 
-		<div class="pattern"></div>
+        <div class="menu">
+            <button
+                class="menu-button"
+                type="button"
+                aria-label="Відкрити меню"
+                aria-expanded="false"
+                aria-controls="site-menu"
+            >
+                <span class="menu-button__text">Меню</span>
+                <span class="menu-button__icon" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+            </button>
 
-		<header class="header-top">
-			<div class="top-line">
-				<div class="top-line__left">
-					<a href="index.html" class="top-mnu">
-						<img src="img/logo.png" alt="Alt">
-					</a>
-				</div>
-				<div class="top-line__center">
-					<ul>
-						<!-- <li><a href="tel:+38(077)776-25-45" class="top-mnu">380 777 762 545</a></li> -->
-						<!-- <li><a href="tel:+38(077)754-57-62" class="top-mnu">380 777 545 762</a></li> -->
-					</ul>
-				</div>
-				<div class="top-line__right">
-					<div class="mnu-button">
-						<button class="mnu-button__menu">
-							<span>
-							</span>
-							<span>
-							</span>
-						</button>
-					</div>
-					<div class="main-menu-background">
-					</div>
-					<div class="main-menu">
-						<nav class="main-menu__inner">
-							<ul>
-								<li><a href="AboutUs.html" data-text="Про клуб">Про клуб<span></span></a></li>
-								<li><a href="SocialMedia.html" data-text="Наші соцмережі">Наші соцмережі</span></a></li>
-								<!-- <li><a href="https://forms.gle/YSXNUU3yCzW695LC8"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li> -->
-								<li><a href="registry.html"  target="_blank" data-text="Реєстрація">Реєстрація<span></span></a></li>
-								<li><a href="price.html" data-text="ЦІНИ">ЦІНИ<span></span></a></li>
-								<li><a href="events.html" data-text="Календар ігор">Календар ігор<span></span></a></li>
-								<li><a href="promotions.html" data-text="АКЦІЇ">АКЦІЇ<span></span></a></li>
-								<!-- <li><a href="rules.html" data-text="Правила клубу">Правила клубу<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="IPSC">IPSC<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="GYM">GYM<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="Тир">Тир<span></span></a></li> -->
-								<!-- <li><a href="#" data-text="Медіа звіти">Медіа звіти<span></span></a></li> -->
-								<li><a href="shop.html" data-text="Магазин">Магазин<span></span></a></li>
-								<li><a href="repair.html" data-text="Майстерня">Майстерня<span></span></a></li>
-							</ul>
-						</nav>
-					</div>
-				</div>
-			</div>
-		</header>
-		
-		<body>
+            <nav class="menu-panel" id="site-menu"
+                 aria-label="Основна навігація" hidden>
+                <a href="AboutUs.html">Про клуб</a>
+                <a href="events.html" aria-current="page">Календар ігор</a>
+                <a href="price.html">Ціни</a>
+                <a href="promotions.html">Акції</a>
+                <a href="shop.html">Магазин</a>
+                <a href="workshop.html">Майстерня</a>
+                <a href="SocialMedia.html">Наші соцмережі</a>
+            </nav>
+        </div>
+    </header>
 
-<main class="container">
-<h1>Календар страйкбольних ігор</h1>
-<p class="intro">Оберіть позначену дату, щоб переглянути анонс гри.</p>
+    <!-- MAIN -->
+    <main class="events-main">
 
-<section class="calendar" aria-label="Календарь игр">
-<div class="calendar-header">
-<button class="nav" id="prev" type="button" aria-label="Попередній місяць">‹</button>
-<h2 id="month"></h2>
-<button class="nav" id="next" type="button" aria-label="Наступний місяць">›</button>
+        <div class="events-container">
+
+            <!-- PAGE HEADING -->
+            <div class="events-heading">
+                <div>
+                    <p class="eyebrow">Strike Force Club · Дніпро</p>
+
+                    <h1>
+                        КАЛЕНДАР
+                        <span>ІГОР.</span>
+                    </h1>
+
+                    <p class="events-intro">
+                        Обирай дату, знаходь свій сценарій та готуйся
+                        до нових тактичних пригод.
+                    </p>
+                </div>
+
+                <div class="events-heading__badge">
+                    <span class="events-heading__badge-dot"></span>
+                    <span>ІГРИ ТА ТРЕНУВАННЯ</span>
+                </div>
+            </div>
+
+            <!-- CALENDAR AND ANNOUNCEMENTS -->
+            <div class="events-layout">
+
+                <!-- CALENDAR -->
+                <section class="calendar-panel"
+                         aria-label="Календар страйкбольних ігор">
+
+                    <div class="calendar-header">
+                        <div>
+                            <span class="calendar-label">ОБИРАЙ ДАТУ</span>
+                            <h2 id="month"></h2>
+                        </div>
+
+                        <div class="calendar-navigation">
+                            <button class="calendar-nav"
+                                    id="prev"
+                                    type="button"
+                                    aria-label="Попередній місяць">
+                                ‹
+                            </button>
+
+                            <button class="calendar-nav"
+                                    id="next"
+                                    type="button"
+                                    aria-label="Наступний місяць">
+                                ›
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="weekdays" aria-hidden="true">
+                        <span>ПН</span>
+                        <span>ВТ</span>
+                        <span>СР</span>
+                        <span>ЧТ</span>
+                        <span>ПТ</span>
+                        <span>СБ</span>
+                        <span>НД</span>
+                    </div>
+
+                    <div class="days" id="days"></div>
+
+                    <div class="calendar-legend">
+                        <span class="legend-dot"></span>
+                        <span>Запланована подія</span>
+                    </div>
+
+                    <button class="calendar-reset"
+                            id="reset"
+                            type="button"
+                            hidden>
+                        ← Показати всі найближчі ігри
+                    </button>
+
+                </section>
+
+                <!-- ANNOUNCEMENTS -->
+                <section class="announcements-panel"
+                         aria-label="Анонси страйкбольних ігор">
+
+                    <div class="announcements-header">
+                        <div>
+                            <span class="calendar-label">НЕ ПРОПУСТИ</span>
+                            <h2 id="listTitle">Найближчі ігри</h2>
+                        </div>
+
+                        <span class="events-counter"
+                              id="eventsCounter">0</span>
+                    </div>
+
+                    <div id="announcements"
+                         class="announcements-list"
+                         aria-live="polite">
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- BOTTOM NOTE -->
+            <div class="events-bottom">
+                <div class="events-bottom__info">
+                    <span class="events-bottom__icon">!</span>
+                    <p>
+                        Кількість місць на ігри може бути обмежена.
+                        Умови участі та реєстрація — в анонсах подій.
+                    </p>
+                </div>
+
+                <a href="https://t.me/StrikeForce_chat"
+                   class="events-bottom__link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Приєднатися до спільноти
+                    <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="contact">
+            <span class="footer-label">Зв’язатися з нами</span>
+
+            <div class="contact__numbers">
+                <a href="tel:+380777762545">0 777 762 545</a>
+                <a href="tel:+380777545762">0 777 545 762</a>
+            </div>
+        </div>
+
+        <div class="social">
+            <span class="footer-label">Ми на зв’язку</span>
+
+            <div class="social__links">
+
+                <a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7"
+                   aria-label="Google Maps" title="Google Maps">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                </a>
+
+                <a href="https://t.me/+7k0w0xpc4kkwMjZi"
+                   aria-label="Telegram" title="Telegram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m21 3-3.6 17-5.5-4.1-2.8 2.7.5-4.5L20.2 4.1 7.5 13.4 3 12l18-9Z"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.instagram.com/strikeforceclub"
+                   aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle class="icon-fill" cx="17.5" cy="6.5" r="1"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.youtube.com/@SFC.Airsoft"
+                   aria-label="YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="4"/>
+                        <path d="m10 9 5 3-5 3V9Z"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.tiktok.com/@strikeforceclub"
+                   aria-label="TikTok" title="TikTok">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 3v11.2a4.2 4.2 0 1 1-3.8-4.2"/>
+                        <path d="M14 3c.4 3 2.3 4.7 5.2 5V11c-2 0-3.8-.7-5.2-2"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.facebook.com/profile.php?id=61591764995091"
+                   aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.5 21v-8h2.8l.5-3.3h-3.3V8c0-1 .4-1.7 1.8-1.7H19V3.4a21 21 0 0 0-2.5-.2c-2.6 0-4.3 1.6-4.3 4.5v2H9.5V13h2.7v8"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+
+    </footer>
 </div>
 
-<div class="weekdays" aria-hidden="true">
-<span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span>
-<span>Пт</span><span>Сб</span><span>Нд</span>
-</div>
-
-<div class="days" id="days"></div>
-</section>
-
-<section>
-<div class="section-header">
-<h2 id="listTitle">Найближчі ігри</h2>
-<button class="reset" id="reset" type="button" hidden>
-Показати всі найближчі
-</button>
-</div>
-<div id="announcements"></div>
-</section>
-</main>
-
+<!-- CALENDAR SCRIPT -->
 <script>
 function dateKey(date) {
-const year = date.getFullYear();
-const month = String(date.getMonth() + 1).padStart(2, "0");
-const day = String(date.getDate()).padStart(2, "0");
-return `${year}-${month}-${day}`;
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
 }
 
 function formatDate(key) {
-const [year, month, day] = key.split("-").map(Number);
-return new Intl.DateTimeFormat("uk-UA", {
-day: "numeric",
-month: "long",
-year: "numeric"
-}).format(new Date(year, month - 1, day));
+    const [year, month, day] = key.split("-").map(Number);
+
+    return new Intl.DateTimeFormat("uk-UA", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(new Date(year, month - 1, day));
 }
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
-// Тестовая игра всегда находится в будущем.
-const demoDate = new Date(today);
-demoDate.setDate(demoDate.getDate() + 2);
-
+/* Анонси ігор та тренувань */
 const games = [
-{
-date: "2026-12-05",
-time: "12:00",
-title: "Тренінг з володіння пістолетом",
-description: "Після тренінгу новачки, зокрема діти, отримають базові навички безпечного поводження з пістолетом і потренуються влучно стріляти.",
-image: "img/05.12.2026.png",
-link: "https://t.me/IPSC_ActionAir/4"
-},
-{
-<!-- date: dateKey(demoDate), -->
-date: "2026-12-06",
-time: "12:00",
-title: "Гра тижня",
-description: "Різноманітність ігрової карти та обладнання арени дає змогу пропонувати різні сценарії ігор і тренувань. Оскільки цей день не має визначеної тематики, гравці можуть обрати сценарій на місці.",
-image: "img/06.12.2026.png",
-link: "https://t.me/c/3584331431/7/31"
-},
-{
-<!-- date: dateKey(demoDate), -->
-date: "2026-12-12",
-time: "12:00",
-title: "CQB, Speedsoft на пістолетах",
-description: "Новий сценарій для CQB. Нові емоції. Speedsoft на вибування суперника",
-image: "img/12.12.2026.png",
-link: "https://t.me/AirsoftEvents/37"
-},
-{
-<!-- date: dateKey(demoDate), -->
-date: "2026-12-13",
-time: "12:00",
-title: "Хрести",
-description: "Лічильник життів, підрив бази",
-image: "img/13.12.2026.png",
-link: "https://t.me/AirsoftEvents/45/46"
-},
-{
-<!-- date: dateKey(demoDate), -->
-date: "2026-12-27",
-time: "12:00",
-title: "Новорічний розіграш",
-description: "Розіграш сертифікатів від STRIKE FORCE CLUB та STRIKESHOP",
-image: "img/27.12.2026 2.png",
-link: "https://t.me/PromoSFC_3/7"
-}
+    {
+        date: "2026-12-05",
+        time: "12:00",
+        title: "Тренінг з володіння пістолетом",
+        description: "Після тренінгу новачки, зокрема діти, отримають базові навички безпечного поводження з пістолетом і потренуються влучно стріляти.",
+        image: "img/05.12.2026.png",
+        link: "https://t.me/IPSC_ActionAir/4"
+    },
+    {
+        date: "2026-12-06",
+        time: "12:00",
+        title: "Гра тижня",
+        description: "Різноманітність ігрової карти та обладнання арени дає змогу пропонувати різні сценарії ігор і тренувань. Оскільки цей день не має визначеної тематики, гравці можуть обрати сценарій на місці.",
+        image: "img/06.12.2026.png",
+        link: "https://t.me/c/3584331431/7/31"
+    },
+    {
+        date: "2026-12-12",
+        time: "12:00",
+        title: "CQB, Speedsoft на пістолетах",
+        description: "Новий сценарій для CQB. Нові емоції. Speedsoft на вибування суперника.",
+        image: "img/12.12.2026.png",
+        link: "https://t.me/AirsoftEvents/37"
+    },
+    {
+        date: "2026-12-13",
+        time: "12:00",
+        title: "Хрести",
+        description: "Лічильник життів, підрив бази.",
+        image: "img/13.12.2026.png",
+        link: "https://t.me/AirsoftEvents/45/46"
+    },
+    {
+        date: "2026-12-27",
+        time: "12:00",
+        title: "Новорічний розіграш",
+        description: "Розіграш сертифікатів від STRIKE FORCE CLUB та STRIKESHOP.",
+        image: "img/27.12.2026 2.png",
+        link: "https://t.me/PromoSFC_3/7"
+    }
 ];
 
 let year = today.getFullYear();
@@ -187,150 +331,240 @@ const monthEl = document.getElementById("month");
 const listEl = document.getElementById("announcements");
 const titleEl = document.getElementById("listTitle");
 const resetEl = document.getElementById("reset");
+const counterEl = document.getElementById("eventsCounter");
 
+/* Відображення календаря */
 function renderCalendar() {
-monthEl.textContent = new Intl.DateTimeFormat("uk-UA", {
-month: "long",
-year: "numeric"
-}).format(new Date(year, month, 1));
+    monthEl.textContent = new Intl.DateTimeFormat("uk-UA", {
+        month: "long",
+        year: "numeric"
+    }).format(new Date(year, month, 1));
 
-daysEl.replaceChildren();
+    daysEl.replaceChildren();
 
-const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
-const totalDays = new Date(year, month + 1, 0).getDate();
+    const firstWeekday =
+        (new Date(year, month, 1).getDay() + 6) % 7;
 
-for (let i = 0; i < firstWeekday; i++) {
-daysEl.append(document.createElement("span"));
+    const totalDays =
+        new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstWeekday; i++) {
+        const empty = document.createElement("span");
+        empty.className = "day-empty";
+        daysEl.append(empty);
+    }
+
+    for (let number = 1; number <= totalDays; number++) {
+        const key = dateKey(new Date(year, month, number));
+
+        const count = games.filter(
+            game => game.date === key
+        ).length;
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "day";
+        button.textContent = number;
+
+        button.setAttribute(
+            "aria-label",
+            `${formatDate(key)}, подій: ${count}`
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(selectedDate === key)
+        );
+
+        if (count) {
+            button.classList.add("has-game");
+
+            const marker = document.createElement("span");
+            marker.className = "dot";
+            marker.setAttribute("aria-hidden", "true");
+
+            button.append(marker);
+        }
+
+        if (selectedDate === key) {
+            button.classList.add("selected");
+        }
+
+        if (key === dateKey(today)) {
+            button.classList.add("today");
+        }
+
+        button.addEventListener("click", () => {
+            selectedDate = key;
+            renderCalendar();
+            renderAnnouncements();
+        });
+
+        daysEl.append(button);
+    }
 }
 
-for (let number = 1; number <= totalDays; number++) {
-const key = dateKey(new Date(year, month, number));
-const count = games.filter(game => game.date === key).length;
-const button = document.createElement("button");
-
-button.type = "button";
-button.className = "day";
-button.setAttribute("aria-label", `${formatDate(key)}, игр: ${count}`);
-button.setAttribute("aria-pressed", selectedDate === key);
-
-if (count) button.classList.add("has-game");
-if (selectedDate === key) button.classList.add("selected");
-
-button.textContent = number;
-
-if (count) {
-const marker = document.createElement("span");
-marker.className = "dot";
-marker.textContent = `● ${count}`;
-button.append(marker);
-}
-
-button.addEventListener("click", () => {
-selectedDate = key;
-renderCalendar();
-renderAnnouncements();
-});
-
-daysEl.append(button);
-}
-}
-
+/* Відображення анонсів */
 function renderAnnouncements() {
-listEl.replaceChildren();
-resetEl.hidden = selectedDate === null;
-titleEl.textContent = selectedDate
-? `Ігри на ${formatDate(selectedDate)}`
-: "Найближчі ігри";
+    listEl.replaceChildren();
 
-const visible = games
-.filter(game => selectedDate
-? game.date === selectedDate
-: game.date >= dateKey(today))
-.sort((a, b) =>
-a.date.localeCompare(b.date) || a.time.localeCompare(b.time)
+    resetEl.hidden = selectedDate === null;
+
+    titleEl.textContent = selectedDate
+        ? `Ігри на ${formatDate(selectedDate)}`
+        : "Найближчі ігри";
+
+    const visible = games
+        .filter(game => selectedDate
+            ? game.date === selectedDate
+            : game.date >= dateKey(today)
+        )
+        .sort((a, b) =>
+            a.date.localeCompare(b.date) ||
+            a.time.localeCompare(b.time)
+        );
+
+    counterEl.textContent = visible.length;
+
+    if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "events-empty";
+
+        const icon = document.createElement("span");
+        icon.className = "events-empty__icon";
+        icon.textContent = "—";
+
+        const message = document.createElement("p");
+        message.textContent =
+            "На обрану дату подій не заплановано.";
+
+        empty.append(icon, message);
+        listEl.append(empty);
+
+        return;
+    }
+
+    for (const game of visible) {
+        const card = document.createElement("article");
+        card.className = "event-card";
+
+        const content = document.createElement("div");
+        content.className = "event-card__content";
+
+        if (game.image) {
+            const image = document.createElement("img");
+
+            image.className = "event-card__poster";
+            image.src = game.image;
+            image.alt = `Анонс події: ${game.title}`;
+            image.loading = "lazy";
+
+            image.onerror = () => {
+                image.classList.add("poster-error");
+            };
+
+            content.append(image);
+        }
+
+        const text = document.createElement("div");
+        text.className = "event-card__text";
+
+        const date = document.createElement("p");
+        date.className = "event-card__date";
+        date.textContent =
+            `${formatDate(game.date)} · ${game.time}`;
+
+        const heading = document.createElement("h3");
+        heading.textContent = game.title;
+
+        const description = document.createElement("p");
+        description.className = "event-card__description";
+        description.textContent = game.description;
+
+        const link = document.createElement("a");
+        link.className = "event-card__link";
+        link.href = game.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Деталі та запис на гру";
+
+        const arrow = document.createElement("span");
+        arrow.textContent = "↗";
+        link.append(arrow);
+
+        text.append(date, heading, description, link);
+        content.append(text);
+        card.append(content);
+        listEl.append(card);
+    }
+}
+
+/* Перемикання місяців */
+function changeMonth(offset) {
+    const date = new Date(year, month + offset, 1);
+
+    year = date.getFullYear();
+    month = date.getMonth();
+
+    renderCalendar();
+}
+
+document.getElementById("prev").addEventListener(
+    "click",
+    () => changeMonth(-1)
 );
 
-if (!visible.length) {
-const message = document.createElement("p");
-message.className = "muted";
-message.textContent = "На обрану дату ігор немає.";
-listEl.append(message);
-return;
-}
+document.getElementById("next").addEventListener(
+    "click",
+    () => changeMonth(1)
+);
 
-for (const game of visible) {
-const card = document.createElement("article");
-card.className = "card";
-
-const heading = document.createElement("h1");
-heading.textContent = game.title;
-
-const details = document.createElement("p");
-details.textContent = `${formatDate(game.date)} · ${game.time}`;
-
-const description = document.createElement("p");
-description.textContent = game.description;
-
-const link = document.createElement("a");
-link.className = "link";
-link.href = game.link;
-link.target = "_blank";
-link.rel = "noopener noreferrer";
-link.textContent = "Тут умови та запис на гру";
-
-const content = document.createElement("div");
-content.className = "card-content";
-
-const text = document.createElement("div");
-text.className = "card-text";
-text.append(heading, details, description, link);
-
-if (game.image) {
-const image = document.createElement("img");
-image.className = "poster";
-image.src = game.image;
-image.alt = `Афиша: ${game.title}`;
-image.loading = "lazy";
-content.append(image);
-}
-
-content.append(text);
-card.append(content);
-listEl.append(card);
-}
-}
-
-function changeMonth(offset) {
-const date = new Date(year, month + offset, 1);
-year = date.getFullYear();
-month = date.getMonth();
-renderCalendar();
-}
-
-document.getElementById("prev").addEventListener("click", () => changeMonth(-1));
-document.getElementById("next").addEventListener("click", () => changeMonth(1));
-
+/* Скидання вибору дати */
 resetEl.addEventListener("click", () => {
-selectedDate = null;
-renderCalendar();
-renderAnnouncements();
+    selectedDate = null;
+    renderCalendar();
+    renderAnnouncements();
 });
 
+/* Початкове завантаження */
 renderCalendar();
 renderAnnouncements();
+
+/* HEADER MENU */
+const menu = document.querySelector(".menu");
+const menuButton = menu.querySelector(".menu-button");
+const menuPanel = menu.querySelector(".menu-panel");
+
+function closeMenu() {
+    menuPanel.hidden = true;
+    menuButton.setAttribute("aria-expanded", "false");
+}
+
+menuButton.addEventListener("click", () => {
+    const willOpen = menuPanel.hidden;
+
+    menuPanel.hidden = !willOpen;
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(willOpen)
+    );
+});
+
+document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) {
+        closeMenu();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeMenu();
+        menuButton.focus();
+    }
+});
 </script>
 
-
-		<footer class="footer-line">
-			<a href="tel:+38(077)776-25-45"><ion-icon size="large" name="call"></ion-icon></a>
-			<a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank"><img src="img/pin.png" alt="Alt"></a>
-			<a href="https://www.youtube.com/@SFC.Airsoft" target="_blank"><ion-icon size="large" name="logo-youtube"></ion-icon></a>
-			<a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank"><ion-icon size="large" name="logo-facebook"></ion-icon></a>
-			<a href="https://www.tiktok.com/@strikeforceclub" target="_blank"><ion-icon size="large" name="logo-tiktok"></ion-icon></a>
-			<a href="https://www.instagram.com/strikeforceclub" target="_blank"><ion-icon size="large" name="logo-instagram"></ion-icon></a>
-		</footer>
-
-		<script  type = "module"  src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js " > </script> 
-		<script nomodule src = " https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js " >   </script>
-	</body>
+</body>
 </html>
