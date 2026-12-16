@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101611">
+
+  <title>Магазин — Strike Force Club</title>
+  <meta name="description" content="Магазин товарів для страйкболу: приводи, кульки, спорядження, захист, запчастини та аксесуари.">
+
+  <link rel="icon" href="img/Logo.png">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/shop.css">
+
+  <script src="scripts/shop.js" defer></script>
+</head>
+
+<body>
+  <div class="page shop-page">
+
+    <!-- ШАПКА -->
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="img/Logo.png" alt="Strike Force Club">
+        <span>STRIKE FORCE CLUB</span>
+      </a>
+
+      <div class="menu">
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Відкрити меню"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span>Меню</span>
+          <span class="menu-button__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <nav class="menu-panel" id="site-menu" hidden>
+          <a href="index.html">Головна</a>
+          <a href="AboutUs.html">Про клуб</a>
+          <a href="events.html">Події</a>
+          <a href="price.html">Ціни</a>
+          <a href="promotions.html">Акції</a>
+          <a href="shop.html">Магазин</a>
+          <a href="workshop.html">Майстерня</a>
+          <a href="SocialMedia.html">Соціальні мережі</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- МАГАЗИН -->
+    <main class="shop-main">
+
+      <div class="shop-heading">
+        <div>
+          <p class="shop-kicker">STRIKE FORCE CLUB</p>
+          <h1>МАГАЗИН</h1>
+          <p class="shop-description">
+            Обладнання, спорядження та аксесуари для страйкболу.
+          </p>
+        </div>
+
+        <label class="shop-search">
+          <span class="shop-search__icon" aria-hidden="true">⌕</span>
+          <input
+            id="shop-search"
+            type="search"
+            placeholder="Пошук товарів..."
+            autocomplete="off"
+            aria-label="Пошук товарів за ключовими словами"
+          >
+          <button id="clear-search" type="button" aria-label="Очистити пошук" hidden>×</button>
+        </label>
+      </div>
+
+      <!-- ОСНОВНІ РОЗДІЛИ -->
+      <nav class="shop-categories" id="shop-categories" aria-label="Категорії товарів">
+        <button class="category-button is-active" type="button" data-category="all">
+          Усі товари
+        </button>
+
+        <button class="category-button" type="button" data-category="weapons">
+          Страйкбольна зброя (приводи)
+        </button>
+
+        <button class="category-button" type="button" data-category="consumables">
+          Розхідники та живлення
+        </button>
+
+        <button class="category-button" type="button" data-category="accessories">
+          Магазини та обвіс (зовнішній тюнінг)
+        </button>
+
+        <button class="category-button" type="button" data-category="parts">
+          Запчастини та внутрішній тюнінг
+        </button>
+
+        <button class="category-button" type="button" data-category="protection">
+          Захист (безпека)
+        </button>
+
+        <button class="category-button" type="button" data-category="tactical">
+          Тактичне спорядження
+        </button>
+
+        <button class="category-button" type="button" data-category="clothing">
+          Форма, взуття та зв'язок
+        </button>
+
+        <button class="category-button category-button--discount" type="button" data-category="discounts">
+          Знижки
+        </button>
+      </nav>
+
+      <!-- ПІДРОЗДІЛИ -->
+      <div class="shop-subcategories" id="shop-subcategories" hidden>
+        <div class="subcategory-list" id="subcategory-list"></div>
+      </div>
+
+      <!-- РЕЗУЛЬТАТИ -->
+      <div class="shop-results-heading">
+        <h2 id="shop-results-title">Усі товари</h2>
+        <span id="shop-results-count"></span>
+      </div>
+
+      <section class="product-grid" id="product-grid" aria-live="polite">
+        <!-- Товари створюються JavaScript на основі розмітки нижче -->
+      </section>
+
+      <div class="shop-empty" id="shop-empty" hidden>
+        <div class="shop-empty__icon">⌕</div>
+        <h2>Товари не знайдені</h2>
+        <p>Спробуйте змінити пошуковий запит або обрати інший розділ.</p>
+        <button type="button" id="reset-filters">Показати всі товари</button>
+      </div>
+
+      <!--
+        =========================================================
+        ДАНІ ТОВАРІВ
+
+        Для додавання товару скопіюйте блок article.product-data.
+
+        data-category — код основного розділу.
+        data-subcategory — код підрозділу.
+        data-keywords — слова для пошуку через пробіл.
+        data-article — артикул.
+        data-price — ціна числом, без валюти.
+        data-image — основне фото.
+        data-images — усі фото через кому.
+
+        Фото зберігайте, наприклад, у папці img/shop/.
+        =========================================================
+      -->
+
+      <div id="product-data" hidden>
+
+        <!-- ПРИКЛАД ТОВАРУ. СКОПІЮЙТЕ БЛОК І ЗАМІНІТЬ ДАНІ.
+
+        <article
+          class="product-data"
+          data-category="weapons"
+          data-subcategory="aeg"
+          data-keywords="електропривод aeg автомат карабін страйкбол"
+          data-article="SFC-001"
+          data-price="8500"
+          data-image="img/shop/product-001-1.jpg"
+          data-images="img/shop/product-001-1.jpg,img/shop/product-001-2.jpg,img/shop/product-001-3.jpg"
+        >
+          <h3 class="product-data__name">Назва товару</h3>
+          <div class="product-data__description">
+            Тут розміщується повний опис товару.
+          </div>
+        </article>
+
+        -->
+
+      </div>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="site-footer">
+      <div class="contact">
+        <div class="footer-label">Зв’язатися з нами</div>
+        <div class="contact__numbers">
+          <a href="tel:+380777762545">0 777 762 545</a>
+          <a href="tel:+380777545762">0 777 545 762</a>
+        </div>
+      </div>
+
+      <div class="social">
+        <div class="footer-label">Ми на зв’язку</div>
+        <div class="social__links">
+
+          <a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://t.me/+7k0w0xpc4kkwMjZi" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 3 2.8 10.4c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 6c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8L24 4.4C24.3 3.1 23.5 2.5 22 3Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/strikeforceclub" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="18" cy="6" r="1"/>
+            </svg>
+          </a>
+
+          <a href="https://www.youtube.com/@SFC.Airsoft" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.tiktok.com/@strikeforceclub" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.4v9.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.2 1.8 4 4.2 4.2v1Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- КАРТКА ТОВАРУ -->
+  <div class="shop-modal" id="product-modal" hidden>
+    <div class="shop-modal__backdrop" data-close-product></div>
+
+    <section class="shop-dialog product-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+      <button class="shop-modal__close" type="button" aria-label="Закрити" data-close-product>×</button>
+
+      <div class="product-dialog__category" id="modal-product-category"></div>
+
+      <div class="product-dialog__layout">
+        <div class="product-gallery">
+          <div class="product-gallery__main">
+            <button class="gallery-arrow gallery-arrow--prev" id="gallery-prev" type="button" aria-label="Попереднє фото">‹</button>
+            <img id="gallery-image" src="" alt="">
+            <button class="gallery-arrow gallery-arrow--next" id="gallery-next" type="button" aria-label="Наступне фото">›</button>
+            <span class="gallery-counter" id="gallery-counter"></span>
+          </div>
+          <div class="product-gallery__thumbs" id="gallery-thumbs"></div>
+        </div>
+
+        <div class="product-info">
+          <h2 id="modal-product-name"></h2>
+          <div class="product-info__article">
+            Артикул: <span id="modal-product-article"></span>
+          </div>
+          <div class="product-info__price" id="modal-product-price"></div>
+
+          <div class="product-info__description" id="modal-product-description"></div>
+
+          <button class="shop-primary-button" id="open-order" type="button">
+            Оформити замовлення
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ФОРМА ЗАМОВЛЕННЯ -->
+  <div class="shop-modal" id="order-modal" hidden>
+    <div class="shop-modal__backdrop" data-close-order></div>
+
+    <section class="shop-dialog order-dialog" role="dialog" aria-modal="true" aria-labelledby="order-title">
+      <button class="shop-modal__close" type="button" aria-label="Закрити" data-close-order>×</button>
+
+      <p class="shop-kicker">STRIKE FORCE CLUB</p>
+      <h2 id="order-title">ОФОРМЛЕННЯ ЗАМОВЛЕННЯ</h2>
+
+      <div class="order-product">
+        <div class="order-product__name" id="order-product-name"></div>
+        <div class="order-product__price" id="order-product-price"></div>
+      </div>
+
+      <form id="order-form">
+        <label class="order-field">
+          <span>Кількість</span>
+          <input id="order-quantity" name="quantity" type="number" min="1" step="1" value="1" required>
+        </label>
+
+        <label class="order-field">
+          <span>Номер телефону <i>*</i></span>
+          <input
+            id="order-phone"
+            name="phone"
+            type="tel"
+            placeholder="+380..."
+            autocomplete="tel"
+            pattern="[+0-9() -]{9,20}"
+            required
+          >
+        </label>
+
+        <!-- Поле-пастка для автоматичного спаму -->
+        <div class="order-honeypot" aria-hidden="true">
+          <label>
+            Не заповнюйте це поле
+            <input type="text" id="order-website" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="order-error" id="order-error" role="alert" hidden></p>
+
+        <button class="shop-primary-button" id="submit-order" type="submit">
+          ЗАМОВИТИ
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ПОВІДОМЛЕННЯ ПРО УСПІШНЕ ЗАМОВЛЕННЯ -->
+  <div class="shop-modal shop-modal--notice" id="success-modal" hidden>
+    <div class="shop-modal__backdrop"></div>
+
+    <section class="shop-dialog success-dialog" role="alertdialog" aria-modal="true" aria-labelledby="success-title">
+      <div class="success-dialog__icon">✓</div>
+      <h2 id="success-title">Дякуємо за замовлення!</h2>
+      <p>
+        Найближчим часом з вами зв'яжеться менеджер магазину для узгодження деталей замовлення.
+      </p>
+      <button class="shop-primary-button" id="close-success" type="button">Ок</button>
+    </section>
+  </div>
+
+</body>
+</html>
