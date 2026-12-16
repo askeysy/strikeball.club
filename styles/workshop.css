@@ -1,0 +1,420 @@
+
+/* =========================================
+   WORKSHOP PAGE
+   ========================================= */
+
+.workshop-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+
+  background:
+    radial-gradient(ellipse at 75% 48%, rgba(197, 228, 106, .07), transparent 42%),
+    var(--background, #101611);
+}
+
+/* Основна частина */
+
+.workshop-main {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(12px, 2vh, 24px) clamp(20px, 5vw, 80px);
+}
+
+.workshop-content {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(25px, 5vw, 80px);
+}
+
+/* Текстова частина */
+
+.workshop-copy {
+  min-width: 0;
+  max-width: 650px;
+}
+
+.workshop-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: clamp(14px, 2vh, 25px);
+
+  color: var(--accent, #c5e46a);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.workshop-eyebrow__line {
+  display: inline-block;
+  width: 34px;
+  height: 2px;
+  background: var(--accent, #c5e46a);
+}
+
+.workshop-copy h1 {
+  margin: 0;
+
+  color: var(--text, #f3f1e8);
+  font-size: clamp(36px, 4.3vw, 66px);
+  line-height: .98;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.workshop-copy h1 span {
+  display: block;
+  margin-top: 9px;
+
+  color: var(--accent, #c5e46a);
+  font-size: .54em;
+  line-height: 1.15;
+  letter-spacing: 1.5px;
+}
+
+.workshop-lead {
+  max-width: 540px;
+  margin: clamp(17px, 2.5vh, 28px) 0 0;
+
+  color: var(--text, #f3f1e8);
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.workshop-divider {
+  width: 75px;
+  height: 3px;
+  margin: clamp(16px, 2.3vh, 26px) 0;
+
+  background: var(--accent, #c5e46a);
+}
+
+.workshop-description {
+  max-width: 610px;
+  margin: 0 0 13px;
+
+  color: var(--muted, #aeb8aa);
+  font-size: clamp(12px, .95vw, 15px);
+  line-height: 1.65;
+}
+
+.workshop-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+
+  margin-top: clamp(16px, 2.3vh, 27px);
+  padding-top: 15px;
+
+  border-top: 1px solid var(--border, rgba(243, 241, 232, .16));
+}
+
+.workshop-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  color: var(--text, #f3f1e8);
+  font-size: clamp(11px, .9vw, 14px);
+  font-weight: 600;
+}
+
+.workshop-feature__number {
+  color: var(--accent, #c5e46a);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.workshop-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+
+  min-height: 48px;
+  margin-top: clamp(19px, 2.8vh, 32px);
+  padding: 0 20px;
+
+  color: #101611;
+  background: var(--accent, #c5e46a);
+  border: 1px solid var(--accent, #c5e46a);
+
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+
+  transition:
+    background .2s ease,
+    color .2s ease,
+    transform .2s ease;
+}
+
+.workshop-button:hover {
+  color: var(--accent, #c5e46a);
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.workshop-button__arrow {
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* Ілюстрація гірбокса */
+
+.workshop-visual {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  justify-self: center;
+
+  padding: 12px 14px;
+
+  border: 1px solid rgba(197, 228, 106, .23);
+  background: rgba(18, 26, 19, .62);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .22);
+}
+
+.workshop-visual::before,
+.workshop-visual::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.workshop-visual::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent, #c5e46a);
+  border-left: 2px solid var(--accent, #c5e46a);
+}
+
+.workshop-visual::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--accent, #c5e46a);
+  border-bottom: 2px solid var(--accent, #c5e46a);
+}
+
+.workshop-visual__topline,
+.workshop-visual__bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  color: var(--muted, #aeb8aa);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.workshop-visual__topline {
+  padding: 3px 5px 9px;
+  border-bottom: 1px solid rgba(197, 228, 106, .16);
+}
+
+.workshop-visual__bottomline {
+  padding: 9px 5px 3px;
+  border-top: 1px solid rgba(197, 228, 106, .16);
+}
+
+.workshop-visual__bottomline span:first-child {
+  color: var(--accent, #c5e46a);
+}
+
+.gearbox-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(57vh, 520px);
+  margin: 0 auto;
+}
+
+/* =========================================
+   АДАПТИВНІСТЬ
+   ========================================= */
+
+@media (max-width: 900px) {
+  .workshop-main {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .workshop-content {
+    gap: 24px;
+  }
+
+  .workshop-copy h1 {
+    font-size: clamp(34px, 5vw, 48px);
+  }
+
+  .workshop-visual {
+    padding: 9px;
+  }
+
+  .workshop-description {
+    line-height: 1.5;
+  }
+}
+
+/* Невисокі екрани ноутбуків */
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .workshop-main {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .workshop-content {
+    gap: 28px;
+  }
+
+  .workshop-copy h1 {
+    font-size: clamp(34px, 3.8vw, 52px);
+  }
+
+  .workshop-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .workshop-lead {
+    margin-top: 14px;
+  }
+
+  .workshop-divider {
+    margin: 13px 0;
+  }
+
+  .workshop-description {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .workshop-features {
+    gap: 8px 15px;
+    margin-top: 12px;
+    padding-top: 11px;
+  }
+
+  .workshop-button {
+    min-height: 42px;
+    margin-top: 15px;
+  }
+
+  .gearbox-svg {
+    max-height: 49vh;
+  }
+}
+
+/* Планшети та телефони */
+
+@media (max-width: 700px) {
+  .workshop-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: auto;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .workshop-main {
+    overflow: visible;
+    padding: 24px 18px 30px;
+  }
+
+  .workshop-content {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .workshop-copy {
+    max-width: none;
+  }
+
+  .workshop-copy h1 {
+    font-size: clamp(38px, 9vw, 54px);
+  }
+
+  .workshop-lead {
+    font-size: 17px;
+  }
+
+  .workshop-description {
+    font-size: 13px;
+  }
+
+  .workshop-feature {
+    font-size: 12px;
+  }
+
+  .workshop-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .workshop-visual {
+    max-width: 520px;
+  }
+
+  .gearbox-svg {
+    max-height: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .workshop-main {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .workshop-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .workshop-copy h1 {
+    font-size: 35px;
+  }
+
+  .workshop-features {
+    column-gap: 8px;
+  }
+
+  .workshop-feature {
+    font-size: 10px;
+  }
+
+  .workshop-visual__topline,
+  .workshop-visual__bottomline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
