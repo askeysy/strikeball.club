@@ -1,15 +1,33 @@
 
+/* ==================================================
+   STRIKE FORCE CLUB — SHOP
+   Основные стили страницы магазина
+================================================== */
+
 /* ОСНОВА СТРАНИЦЫ */
 
 .shop-page {
+  width: 100%;
+  max-width: 100%;
   height: 100dvh;
   min-height: 100dvh;
+  min-width: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
+  box-sizing: border-box;
+}
+
+.shop-page *,
+.shop-page *::before,
+.shop-page *::after {
+  box-sizing: border-box;
 }
 
 .shop-main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
@@ -50,6 +68,7 @@
   right: 0;
   z-index: 1000;
   min-width: 220px;
+  max-width: calc(100vw - 20px);
   padding: 8px;
   gap: 2px;
   background: #1a231c;
@@ -73,7 +92,7 @@
   background: rgba(197, 228, 106, 0.1);
 }
 
-/* ЗАГОЛОВОК І ПОШУК */
+/* ЗАГОЛОВОК И ПОИСК */
 
 .shop-heading {
   display: flex;
@@ -81,6 +100,7 @@
   align-items: end;
   gap: 24px;
   margin-bottom: 24px;
+  min-width: 0;
 }
 
 .shop-kicker {
@@ -96,6 +116,7 @@
   color: #f3f1e8;
   font-size: clamp(25px, 3vw, 36px);
   letter-spacing: 1px;
+  overflow-wrap: anywhere;
 }
 
 .shop-description {
@@ -106,6 +127,8 @@
 
 .shop-search {
   width: min(100%, 360px);
+  max-width: 100%;
+  min-width: 0;
   min-height: 46px;
   display: flex;
   align-items: center;
@@ -122,6 +145,7 @@
 }
 
 .shop-search__icon {
+  flex: 0 0 auto;
   color: #c5e46a;
   font-size: 25px;
   line-height: 1;
@@ -144,6 +168,7 @@
 }
 
 .shop-search button {
+  flex: 0 0 auto;
   padding: 0 3px;
   color: #aeb8aa;
   font-size: 22px;
@@ -156,16 +181,19 @@
   display: none;
 }
 
-/* ОСНОВНІ РОЗДІЛИ */
+/* ОСНОВНЫЕ РАЗДЕЛЫ */
 
 .shop-categories {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
+  min-width: 0;
 }
 
 .category-button {
+  max-width: 100%;
+  min-width: 0;
   padding: 9px 13px;
   color: #c4cdbf;
   font: inherit;
@@ -195,9 +223,12 @@
   border-color: rgba(197, 228, 106, 0.4);
 }
 
-/* ПІДРОЗДІЛИ */
+/* ПОДРАЗДЕЛЫ */
 
 .shop-subcategories {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0 0 18px;
   padding: 12px;
   background: rgba(26, 35, 28, 0.65);
@@ -213,13 +244,18 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+  width: 100%;
+  min-width: 0;
 }
 
 .subcategory-button {
+  max-width: 100%;
+  min-width: 0;
   padding: 7px 11px;
   color: #aeb8aa;
   font: inherit;
   font-size: 11px;
+  line-height: 1.4;
   background: transparent;
   border: 1px solid rgba(243, 241, 232, 0.16);
   border-radius: 6px;
@@ -239,14 +275,16 @@
   font-weight: 700;
 }
 
-/* ЗАГОЛОВОК РЕЗУЛЬТАТІВ */
+/* ЗАГОЛОВОК РЕЗУЛЬТАТОВ */
 
 .shop-results-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin: 20px 0 14px;
+  min-width: 0;
 }
 
 .shop-results-heading h2 {
@@ -260,15 +298,18 @@
   font-size: 12px;
 }
 
-/* КАРТКИ ТОВАРІВ */
+/* КАРТОЧКИ ТОВАРОВ */
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  width: 100%;
+  min-width: 0;
 }
 
 .product-card {
+  width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -314,6 +355,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
   padding: 13px;
 }
 
@@ -321,6 +363,7 @@
   margin-bottom: 6px;
   color: #849080;
   font-size: 10px;
+  overflow-wrap: anywhere;
 }
 
 .product-card__name {
@@ -329,14 +372,17 @@
   font-size: 14px;
   line-height: 1.4;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .product-card__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
+  min-width: 0;
 }
 
 .product-card__price {
@@ -356,9 +402,11 @@
   color: #c5e46a;
 }
 
-/* ПУСТИЙ РЕЗУЛЬТАТ */
+/* ПУСТОЙ РЕЗУЛЬТАТ */
 
 .shop-empty {
+  width: 100%;
+  max-width: 100%;
   padding: 50px 20px;
   text-align: center;
   color: #aeb8aa;
@@ -388,6 +436,7 @@
 }
 
 .shop-empty button {
+  max-width: 100%;
   padding: 10px 16px;
   color: #101611;
   font-weight: 700;
@@ -397,7 +446,7 @@
   cursor: pointer;
 }
 
-/* МОДАЛЬНІ ВІКНА */
+/* МОДАЛЬНЫЕ ОКНА */
 
 .shop-modal {
   position: fixed;
@@ -406,7 +455,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 20px;
+  overflow-x: hidden;
 }
 
 .shop-modal[hidden] {
@@ -424,8 +477,10 @@
   position: relative;
   z-index: 1;
   width: min(100%, 900px);
+  min-width: 0;
   max-height: min(90dvh, 850px);
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 26px;
   color: #f3f1e8;
   background: #172019;
@@ -459,19 +514,27 @@
   border-color: #c5e46a;
 }
 
-/* КАРТКА ТОВАРУ */
+/* КАРТОЧКА ТОВАРА */
 
 .product-dialog__category {
   margin: 0 40px 18px 0;
   color: #c5e46a;
   font-size: 11px;
   letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
 }
 
 .product-dialog__layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 28px;
+  width: 100%;
+  min-width: 0;
+}
+
+.product-gallery {
+  min-width: 0;
+  width: 100%;
 }
 
 .product-gallery__main {
@@ -479,6 +542,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #0f1711;
@@ -487,6 +551,7 @@
 }
 
 .product-gallery__main img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -539,8 +604,11 @@
 .product-gallery__thumbs {
   display: flex;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
   margin-top: 9px;
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .gallery-thumb {
@@ -569,6 +637,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
+  min-width: 0;
 }
 
 .product-info h2 {
@@ -576,11 +646,13 @@
   color: #f3f1e8;
   font-size: clamp(20px, 2.3vw, 27px);
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .product-info__article {
   color: #aeb8aa;
   font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .product-info__article span {
@@ -596,14 +668,17 @@
 
 .product-info__description {
   width: 100%;
+  min-width: 0;
   margin-bottom: 22px;
   color: #c4cdbf;
   font-size: 13px;
   line-height: 1.65;
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .shop-primary-button {
+  max-width: 100%;
   min-height: 46px;
   padding: 12px 20px;
   color: #101611;
@@ -628,7 +703,7 @@
   margin-top: auto;
 }
 
-/* ФОРМА ЗАМОВЛЕННЯ */
+/* ФОРМА ЗАКАЗА */
 
 .order-dialog {
   width: min(100%, 440px);
@@ -638,13 +713,17 @@
 .order-dialog h2 {
   margin: 0 30px 20px 0;
   font-size: 21px;
+  overflow-wrap: anywhere;
 }
 
 .order-product {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
   margin-bottom: 20px;
   padding: 14px;
   background: #101611;
@@ -653,9 +732,12 @@
 }
 
 .order-product__name {
+  flex: 1 1 150px;
+  min-width: 0;
   color: #f3f1e8;
   font-size: 13px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .order-product__price {
@@ -669,6 +751,8 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
+  width: 100%;
+  min-width: 0;
   margin-bottom: 15px;
 }
 
@@ -684,6 +768,7 @@
 
 .order-field input {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 10px 12px;
   color: #f3f1e8;
@@ -703,6 +788,11 @@
   color: #778273;
 }
 
+.order-dialog form {
+  width: 100%;
+  min-width: 0;
+}
+
 .order-dialog form > .shop-primary-button {
   width: 100%;
   margin-top: 5px;
@@ -713,6 +803,7 @@
   color: #ff9b8f;
   font-size: 12px;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .order-error[hidden] {
@@ -727,7 +818,7 @@
   clip: rect(0, 0, 0, 0);
 }
 
-/* УСПІШНЕ ЗАМОВЛЕННЯ */
+/* УСПЕШНЫЙ ЗАКАЗ */
 
 .shop-modal--notice {
   z-index: 2100;
@@ -763,13 +854,16 @@
   color: #c4cdbf;
   font-size: 13px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .success-dialog .shop-primary-button {
   min-width: 120px;
 }
 
-/* АДАПТИВНІСТЬ */
+/* ==========================================
+   АДАПТИВНОСТЬ
+========================================== */
 
 @media (max-width: 1000px) {
   .product-grid {
@@ -777,9 +871,12 @@
   }
 }
 
+/* ПЛАНШЕТЫ И ТЕЛЕФОНЫ */
+
 @media (max-width: 700px) {
+
   .shop-main {
-    padding: 18px 14px 28px;
+    padding: 18px 12px 28px;
   }
 
   .shop-heading {
@@ -793,32 +890,43 @@
     width: 100%;
   }
 
+  /* Категории переносятся на новые строки */
   .shop-categories {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 7px;
-    scrollbar-width: thin;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 7px;
+    overflow: visible;
   }
 
   .category-button {
-    flex: 0 0 auto;
-    max-width: 270px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 9px 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
+  /* Подкатегории */
   .shop-subcategories {
     margin-bottom: 12px;
   }
 
   .subcategory-list {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 4px;
+    flex-wrap: wrap;
+    width: 100%;
+    overflow: visible;
   }
 
   .subcategory-button {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
+  /* Карточки товаров */
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -840,13 +948,32 @@
     font-size: 10px;
   }
 
-  .product-dialog__layout {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  /* Модальные окна */
+  .shop-modal {
+    padding: 12px;
   }
 
-  .product-dialog {
-    padding: 20px;
+  .shop-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+    padding: 20px 14px;
+  }
+
+  /* Карточка товара */
+  .product-dialog__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .product-gallery,
+  .product-info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .product-gallery__main {
+    width: 100%;
   }
 
   .product-info h2 {
@@ -861,23 +988,44 @@
   .product-info .shop-primary-button {
     margin-top: 8px;
   }
+
+  /* Форма */
+  .order-dialog {
+    padding: 24px 14px;
+  }
+
+  /* Подтверждение */
+  .success-dialog {
+    padding: 25px 14px;
+  }
 }
 
+/* УЗКИЕ ТЕЛЕФОНЫ */
+
 @media (max-width: 420px) {
+
+  .shop-main {
+    padding: 16px 9px 24px;
+  }
+
   .shop-heading h1 {
-    font-size: 25px;
+    font-size: 23px;
   }
 
   .shop-description {
     font-size: 12px;
   }
 
+  .shop-kicker {
+    letter-spacing: 2px;
+  }
+
   .product-grid {
-    gap: 8px;
+    gap: 7px;
   }
 
   .product-card__content {
-    padding: 8px;
+    padding: 7px;
   }
 
   .product-card__name {
@@ -892,162 +1040,55 @@
     display: none;
   }
 
+  .shop-modal {
+    padding: 8px;
+  }
+
   .shop-dialog {
-    padding: 20px 15px;
+    padding: 18px 11px;
   }
 
   .order-dialog {
-    padding: 26px 18px;
-  }
-}
-body.shop-modal-open {
-  overflow: hidden;
-}
-
-/* =========================================
-   Адаптация карточки товара и формы заказа
-   для iPhone в вертикальной ориентации
-========================================= */
-
-@media (max-width: 600px) {
-
-  /* Не допускаем горизонтального переполнения */
-  html,
-  body {
-    max-width: 100%;
-    overflow-x: hidden;
+    padding: 22px 11px;
   }
 
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  /* Подложка модальных окон */
-  #product-modal,
-  #order-modal,
-  #success-modal {
-    width: 100%;
-    max-width: 100vw;
-    padding: 10px;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  /* Общие настройки окон */
-  .shop-dialog,
-  .product-dialog,
-  .order-dialog {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin: auto;
-    overflow-x: hidden;
-  }
-
-  /* Карточка товара */
-  .product-dialog__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-    min-width: 0;
-    gap: 16px;
-  }
-
-  .product-gallery,
-  .product-info {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .product-gallery img,
-  .gallery-image,
-  #gallery-image {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-  }
-
-  /* Название и описание товара */
-  .product-info h2,
-  .product-info h3,
-  .product-info p {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    word-break: normal;
-  }
-
-  /* Миниатюры галереи */
-  .gallery-thumbs,
-  #gallery-thumbs {
-    display: flex;
-    flex-wrap: wrap;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: hidden;
-  }
-
-  /* Форма заказа */
-  .order-dialog {
-    padding: 24px 16px;
-  }
-
-  .order-dialog form,
-  .order-dialog input,
-  .order-dialog select,
-  .order-dialog textarea,
-  .order-dialog button {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  .order-dialog input,
-  .order-dialog select,
-  .order-dialog textarea {
-    box-sizing: border-box;
-  }
-
-  /* Длинные надписи и названия */
-  .order-dialog h2,
-  .order-dialog p,
-  .order-dialog label {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-  }
-
-  /* Кнопки не должны выходить за границы окна */
-  .shop-dialog button,
-  .product-dialog button,
-  .order-dialog button {
-    max-width: 100%;
-    white-space: normal;
+  .shop-modal__close {
+    right: 9px;
   }
 }
 
-/* Дополнительная настройка для узких iPhone */
-@media (max-width: 380px) {
+/* ОЧЕНЬ УЗКИЕ ТЕЛЕФОНЫ */
 
-  #product-modal,
-  #order-modal,
-  #success-modal {
+@media (max-width: 350px) {
+
+  .shop-main {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .product-grid {
+    gap: 6px;
+  }
+
+  .product-card__content {
     padding: 6px;
   }
 
-  .shop-dialog,
-  .product-dialog {
-    padding: 16px 12px;
+  .product-card__price {
+    font-size: 13px;
   }
 
-  .order-dialog {
-    padding: 20px 12px;
+  .shop-modal {
+    padding: 5px;
   }
 
-  .product-dialog__layout {
-    gap: 12px;
+  .shop-dialog {
+    padding: 16px 9px;
   }
+}
+
+/* БЛОКИРОВКА ПРОКРУТКИ СТРАНИЦЫ ПРИ ОТКРЫТОМ ОКНЕ */
+
+body.shop-modal-open {
+  overflow: hidden;
 }
