@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101611">
+  <title>Майстерня — Strike Force Club</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/workshop.css">
+</head>
+
+<body class="page workshop-page">
+
+  <!-- ШАПКА -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Strike Force Club — головна">
+      <img src="img/Logo.png" alt="Strike Force Club">
+    </a>
+
+    <div class="site-menu">
+      <button
+        class="menu-button"
+        id="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span>Меню</span>
+        <span class="menu-button__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="menu-panel" id="site-menu" hidden>
+        <a href="AboutUs.html">Про клуб</a>
+        <a href="events.html">Події</a>
+        <a href="price.html">Ціни</a>
+        <a href="promotions.html">Акції</a>
+        <a href="shop.html">Магазин</a>
+        <a href="workshop.html" aria-current="page">Майстерня</a>
+        <a href="SocialMedia.html">Ми в соцмережах</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ОСНОВНИЙ ВМІСТ -->
+  <main class="workshop-main">
+    <section class="workshop-content">
+
+      <div class="workshop-copy">
+        <div class="workshop-eyebrow">
+          <span class="workshop-eyebrow__line"></span>
+          STRIKE FORCE CLUB / TECHNICAL SERVICE
+        </div>
+
+        <h1>
+          МАЙСТЕРНЯ
+          <span>ТЕХНІЧНОЇ ДОСКОНАЛОСТІ</span>
+        </h1>
+
+        <p class="workshop-lead">
+          Не просто ремонт. Точна робота з кожною деталлю вашого приводу.
+        </p>
+
+        <div class="workshop-divider"></div>
+
+        <p class="workshop-description">
+          У Strike Force Club є власна майстерня, оснащена всім необхідним
+          обладнанням для професійного технічного обслуговування, ремонту
+          та кастомізації страйкбольних приводів і супутнього обладнання.
+        </p>
+
+        <p class="workshop-description">
+          Кваліфікація нашого майстра дозволяє виконувати не лише стандартні
+          роботи, а й ексклюзивні технічні рішення. Це складні та нестандартні
+          роботи, з якими в Дніпрі та регіоні мало хто зможе впоратися.
+        </p>
+
+        <div class="workshop-features">
+          <div class="workshop-feature">
+            <span class="workshop-feature__number">01</span>
+            <span>Обслуговування</span>
+          </div>
+          <div class="workshop-feature">
+            <span class="workshop-feature__number">02</span>
+            <span>Ремонт</span>
+          </div>
+          <div class="workshop-feature">
+            <span class="workshop-feature__number">03</span>
+            <span>Кастомізація</span>
+          </div>
+          <div class="workshop-feature">
+            <span class="workshop-feature__number">04</span>
+            <span>Ексклюзивні роботи</span>
+          </div>
+        </div>
+
+        <a
+          class="workshop-button"
+          href="https://www.threads.com/@aegdoctor"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>ПЕРЕГЛЯНУТИ РОБОТИ МАЙСТРА</span>
+          <span class="workshop-button__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- ДЕКОРАТИВНА СХЕМА РОЗІБРАНОГО ГІРБОКСА -->
+      <div class="workshop-visual" aria-label="Схематичне зображення розібраного гірбокса" role="img">
+
+        <div class="workshop-visual__topline">
+          <span>GEARBOX / EXPLODED VIEW</span>
+          <span>01 — 04</span>
+        </div>
+
+        <svg class="gearbox-svg" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+          <defs>
+            <pattern id="technical-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#c5e46a" stroke-opacity=".09" stroke-width="1"/>
+            </pattern>
+
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d6dfc8" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#87947e" stop-opacity=".08"/>
+            </linearGradient>
+
+            <g id="gear" fill="none" stroke="currentColor" stroke-width="2">
+              <circle r="42"/>
+              <circle r="12"/>
+              <circle r="31" stroke-dasharray="3 5"/>
+              <path d="
+                M-7 -53 L7 -53 L7 -42 L-7 -42 Z
+                M-7 42 L7 42 L7 53 L-7 53 Z
+                M42 -7 L53 -7 L53 7 L42 7 Z
+                M-53 -7 L-42 -7 L-42 7 L-53 7 Z
+                M-42 -42 L-32 -50 L-25 -42 L-33 -34 Z
+                M42 -42 L50 -32 L42 -25 L34 -33 Z
+                M42 42 L32 50 L25 42 L33 34 Z
+                M-42 42 L-50 32 L-42 25 L-34 33 Z
+              "/>
+              <path d="M0 -31 V-12 M31 0 H12 M0 31 V12 M-31 0 H-12" opacity=".6"/>
+            </g>
+          </defs>
+
+          <rect width="680" height="560" fill="url(#technical-grid)"/>
+
+          <!-- Координатні лінії -->
+          <g fill="none" stroke="#c5e46a" stroke-opacity=".28" stroke-width="1">
+            <path d="M40 85 H640 M40 475 H640"/>
+            <path d="M90 35 V520 M590 35 V520"/>
+            <path d="M40 75 L50 85 L40 95 M640 75 L630 85 L640 95"/>
+            <path d="M40 465 L50 475 L40 485 M640 465 L630 475 L640 485"/>
+          </g>
+
+          <!-- Корпус гірбокса -->
+          <g transform="translate(340 275)" stroke="#c5e46a" stroke-width="2" fill="url(#metal)">
+            <path d="M-165 -105 L-112 -145 L-5 -145 L42 -120 L145 -110 L170 -70 L155 85 L105 125 L-105 125 L-165 80 Z"
+                  stroke-linejoin="round"/>
+            <path d="M-125 -85 L-80 -115 L-15 -115 L25 -92 L120 -80 L140 -45 L125 65 L85 95 L-90 95 L-135 60 Z"
+                  fill="none" stroke-opacity=".55" stroke-dasharray="7 6"/>
+            <circle cx="-105" cy="-70" r="17" fill="none"/>
+            <circle cx="105" cy="-55" r="17" fill="none"/>
+            <circle cx="-85" cy="75" r="11" fill="none"/>
+            <circle cx="95" cy="75" r="11" fill="none"/>
+            <path d="M-165 -105 L-185 -125 M170 -70 L190 -90 M155 85 L175 105" fill="none" stroke-dasharray="4 5"/>
+          </g>
+
+          <!-- Велика шестерня -->
+          <g transform="translate(295 260)" style="color:#c5e46a">
+            <use href="#gear"/>
+            <circle r="5" fill="#c5e46a" stroke="none"/>
+          </g>
+
+          <!-- Середня шестерня -->
+          <g transform="translate(395 315) scale(.72)" style="color:#d5dfc9">
+            <use href="#gear"/>
+            <circle r="5" fill="#d5dfc9" stroke="none"/>
+          </g>
+
+          <!-- Мала шестерня -->
+          <g transform="translate(445 225) scale(.48)" style="color:#c5e46a">
+            <use href="#gear"/>
+            <circle r="5" fill="#c5e46a" stroke="none"/>
+          </g>
+
+          <!-- Поршень -->
+          <g transform="translate(125 150) rotate(-18)" fill="none" stroke="#c5e46a" stroke-width="2">
+            <rect x="-40" y="-15" width="145" height="30" rx="4" fill="url(#metal)"/>
+            <path d="M-25 -15 V15 M-10 -15 V15 M5 -15 V15 M20 -15 V15 M35 -15 V15 M50 -15 V15 M65 -15 V15"/>
+            <path d="M105 -10 L125 -10 L135 0 L125 10 L105 10"/>
+            <path d="M-40 -8 L-55 -8 L-55 8 L-40 8"/>
+          </g>
+
+          <!-- Пружина -->
+          <g transform="translate(520 380) rotate(18)" fill="none" stroke="#d5dfc9" stroke-width="2">
+            <path d="M-75 0
+              C-65 -25 -55 -25 -45 0
+              C-35 25 -25 25 -15 0
+              C-5 -25 5 -25 15 0
+              C25 25 35 25 45 0
+              C55 -25 65 -25 75 0"/>
+            <path d="M-85 0 H-75 M75 0 H85" stroke="#c5e46a"/>
+          </g>
+
+          <!-- Дрібні деталі -->
+          <g fill="none" stroke="#c5e46a" stroke-width="2">
+            <path d="M180 390 L205 365 L230 390 L205 415 Z"/>
+            <circle cx="205" cy="390" r="7"/>
+            <path d="M485 125 L510 105 L535 125 L510 145 Z"/>
+            <circle cx="510" cy="125" r="6"/>
+            <path d="M110 320 H150 L160 330 L150 340 H110 Z"/>
+            <path d="M530 285 H565 L575 295 L565 305 H530 Z"/>
+          </g>
+
+          <!-- Виносні лінії та підписи -->
+          <g fill="none" stroke="#c5e46a" stroke-opacity=".75" stroke-width="1">
+            <path d="M295 205 L250 125 H165"/>
+            <path d="M395 365 L440 435 H515"/>
+            <path d="M445 190 L490 95 H565"/>
+            <path d="M125 150 L85 105 H55"/>
+          </g>
+
+          <g fill="#c5e46a" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
+            <text x="55" y="98">PISTON</text>
+            <text x="166" y="117">GEAR SET</text>
+            <text x="495" y="87">SECTOR</text>
+            <text x="520" y="450">SPRING</text>
+          </g>
+
+          <!-- Маркери -->
+          <g fill="#c5e46a">
+            <circle cx="295" cy="205" r="3"/>
+            <circle cx="395" cy="365" r="3"/>
+            <circle cx="445" cy="190" r="3"/>
+            <circle cx="125" cy="150" r="3"/>
+          </g>
+
+          <!-- Технічні позначки -->
+          <g fill="#aeb8aa" font-family="Arial, sans-serif" font-size="9" letter-spacing="1.5">
+            <text x="45" y="535">SFC / TECHNICAL DEPARTMENT</text>
+            <text x="535" y="535">FIG. 001</text>
+          </g>
+
+          <g fill="none" stroke="#c5e46a" stroke-opacity=".5">
+            <circle cx="340" cy="275" r="225" stroke-dasharray="2 9"/>
+            <path d="M340 25 V45 M340 505 V525 M90 275 H110 M570 275 H590"/>
+          </g>
+        </svg>
+
+        <div class="workshop-visual__bottomline">
+          <span>PRECISION • SERVICE • CUSTOM</span>
+          <span>STRIKE FORCE CLUB</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+    <footer class="site-footer">
+      <div class="contact">
+        <div class="footer-label">Зв’язатися з нами</div>
+        <div class="contact__numbers">
+          <a href="tel:+380777762545">0 777 762 545</a>
+          <a href="tel:+380777545762">0 777 545 762</a>
+        </div>
+      </div>
+
+      <div class="social">
+        <div class="footer-label">Ми на зв’язку</div>
+        <div class="social__links">
+
+          <a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://t.me/+7k0w0xpc4kkwMjZi" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 3 2.8 10.4c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 6c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8L24 4.4C24.3 3.1 23.5 2.5 22 3Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/strikeforceclub" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="18" cy="6" r="1"/>
+            </svg>
+          </a>
+
+          <a href="https://www.youtube.com/@SFC.Airsoft" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.tiktok.com/@strikeforceclub" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.4v9.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.2 1.8 4 4.2 4.2v1Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- МЕНЮ -->
+  <script>
+    (() => {
+      const button = document.getElementById("menu-button");
+      const panel = document.getElementById("site-menu");
+
+      if (!button || !panel) return;
+
+      button.addEventListener("click", () => {
+        const isOpen = !panel.hidden;
+        panel.hidden = isOpen;
+        button.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!button.contains(event.target) && !panel.contains(event.target)) {
+          panel.hidden = true;
+          button.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          panel.hidden = true;
+          button.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
