@@ -772,3 +772,214 @@
         transition: none !important;
     }
 }
+
+
+/* =========================================
+   EVENT MODAL — ПОВНОЕКРАННИЙ ПЕРЕГЛЯД
+   ========================================= */
+
+.event-card {
+    cursor: pointer;
+}
+
+.event-card:focus-visible {
+    outline: 2px solid var(--accent, #c5e46a);
+    outline-offset: 3px;
+}
+
+.event-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.event-modal.is-open {
+    display: flex;
+}
+
+.event-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .88);
+    backdrop-filter: blur(7px);
+}
+
+.event-modal__window {
+    position: relative;
+    z-index: 1;
+    width: min(1000px, 100%);
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow: auto;
+    background: var(--surface, #1a231c);
+    border: 1px solid rgba(197, 228, 106, .45);
+    box-shadow: 0 25px 90px rgba(0, 0, 0, .6);
+}
+
+.event-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 22, 17, .92);
+    border: 1px solid var(--accent, #c5e46a);
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.event-modal__close:hover {
+    background: var(--accent, #c5e46a);
+}
+
+.event-modal__close span {
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background: var(--text, #f3f1e8);
+}
+
+.event-modal__close:hover span {
+    background: #101611;
+}
+
+.event-modal__close span:first-child {
+    transform: rotate(45deg);
+}
+
+.event-modal__close span:last-child {
+    transform: rotate(-45deg);
+}
+
+.event-modal__content {
+    width: 100%;
+}
+
+.event-modal__content .event-card {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--surface, #1a231c);
+    cursor: default;
+}
+
+.event-modal__content .event-card:hover {
+    border-color: transparent;
+    background: var(--surface, #1a231c);
+}
+
+.event-modal__content .event-card__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+}
+
+.event-modal__content .event-card__poster {
+    display: block;
+    width: 100%;
+    height: min(78vh, 780px);
+    max-height: 78vh;
+    max-height: 78dvh;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 0;
+    background: #101611;
+}
+
+.event-modal__content .event-card__poster.poster-error {
+    display: none;
+}
+
+.event-modal__content .event-card__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(24px, 4vw, 55px);
+}
+
+.event-modal__content .event-card__date {
+    font-size: 12px;
+}
+
+.event-modal__content .event-card__text h3 {
+    font-size: clamp(23px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.event-modal__content .event-card__description {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.event-modal__content .event-card__link {
+    align-self: flex-start;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+body.event-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 650px) {
+    .event-modal {
+        padding: 10px;
+    }
+
+    .event-modal__window {
+        max-height: 95vh;
+        max-height: 95dvh;
+    }
+
+    .event-modal__content .event-card__content {
+        grid-template-columns: 1fr;
+    }
+
+    .event-modal__content .event-card__poster {
+        height: auto;
+        max-height: 55vh;
+        max-height: 55dvh;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+    }
+
+    .event-modal__content .event-card__text {
+        padding: 22px 18px;
+    }
+
+    .event-modal__content .event-card__text h3 {
+        font-size: 25px;
+    }
+
+    .event-modal__content .event-card__description {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .event-modal__close {
+        top: 8px;
+        right: 8px;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-modal *,
+    .event-modal {
+        transition: none !important;
+    }
+}
