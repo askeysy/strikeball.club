@@ -1,0 +1,577 @@
+
+/* =========================================
+   PROMOTIONS — STRIKE FORCE CLUB
+   ========================================= */
+
+.promotions-page {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(197, 228, 106, .055), transparent 48%),
+    var(--background, #101611);
+}
+
+/* Основна частина */
+
+.promotions-main {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  width: 100%;
+  padding: 24px clamp(18px, 4vw, 64px) 22px;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent, #c5e46a) transparent;
+}
+
+.promotions-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.promotions-main::-webkit-scrollbar-thumb {
+  background: var(--accent, #c5e46a);
+  border-radius: 10px;
+}
+
+/* Заголовок */
+
+.promotions-heading {
+  max-width: 850px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.promotions-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  margin-bottom: 12px;
+
+  color: var(--accent, #c5e46a);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.promotions-eyebrow span {
+  width: 28px;
+  height: 2px;
+  background: var(--accent, #c5e46a);
+}
+
+.promotions-heading h1 {
+  margin: 0;
+
+  color: var(--text, #f3f1e8);
+  font-size: clamp(28px, 3.5vw, 45px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.promotions-heading h1 span {
+  color: var(--accent, #c5e46a);
+}
+
+.promotions-heading p {
+  max-width: 620px;
+  margin: 12px auto 0;
+
+  color: var(--muted, #aeb8aa);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Сітка карток */
+
+.promotions-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+/* Картка */
+
+.promotion-card {
+  min-width: 0;
+  overflow: hidden;
+
+  background: var(--surface, #1a231c);
+  border: 1px solid var(--border, rgba(243, 241, 232, .16));
+
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.promotion-card:hover,
+.promotion-card:focus-visible {
+  border-color: var(--accent, #c5e46a);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+/* Фото 9:16 */
+
+.promotion-card__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+
+  background:
+    linear-gradient(145deg, rgba(197, 228, 106, .12), transparent 55%),
+    #151d16;
+}
+
+.promotion-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform .35s ease;
+}
+
+.promotion-card:hover .promotion-card__image img {
+  transform: scale(1.035);
+}
+
+/* Статус */
+
+.promotion-status {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.promotion-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.promotion-status--active {
+  color: #101611;
+  background: var(--accent, #c5e46a);
+}
+
+.promotion-status--active::before {
+  background: #101611;
+}
+
+.promotion-status--inactive {
+  color: var(--text, #f3f1e8);
+  background: rgba(16, 22, 17, .88);
+  border: 1px solid rgba(243, 241, 232, .3);
+}
+
+.promotion-status--inactive::before {
+  background: #929b91;
+}
+
+/* Інформація картки */
+
+.promotion-card__body {
+  padding: 17px 18px 18px;
+}
+
+.promotion-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-bottom: 12px;
+}
+
+.promotion-card__number {
+  color: var(--accent, #c5e46a);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.promotion-card__period {
+  color: var(--muted, #aeb8aa);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.promotion-card__body h2 {
+  margin: 0 0 10px;
+
+  color: var(--text, #f3f1e8);
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.promotion-card__description {
+  min-height: 62px;
+  margin: 0;
+
+  color: var(--muted, #aeb8aa);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Дати */
+
+.promotion-card__dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+
+  margin-top: 17px;
+  padding-top: 13px;
+
+  border-top: 1px solid var(--border, rgba(243, 241, 232, .16));
+}
+
+.promotion-card__dates span {
+  color: var(--muted, #aeb8aa);
+  font-size: 10px;
+}
+
+.promotion-card__dates strong {
+  color: var(--text, #f3f1e8);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.promotion-card__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 17px;
+  padding-top: 12px;
+
+  color: var(--accent, #c5e46a);
+  border-top: 1px solid rgba(197, 228, 106, .2);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.promotion-card__more span {
+  font-size: 18px;
+}
+
+/* Нижній напис */
+
+.promotions-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  margin: 28px auto 3px;
+
+  color: var(--muted, #aeb8aa);
+  font-size: 11px;
+  text-align: center;
+}
+
+.promotions-note__line {
+  width: 25px;
+  height: 2px;
+  flex: 0 0 auto;
+  background: var(--accent, #c5e46a);
+}
+
+/* =========================================
+   ПОВНОЕКРАННИЙ ПЕРЕГЛЯД
+   ========================================= */
+
+.promotion-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 28px;
+
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.promotion-modal.is-open {
+  display: flex;
+  opacity: 1;
+}
+
+.promotion-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .88);
+  backdrop-filter: blur(7px);
+}
+
+.promotion-modal__window {
+  position: relative;
+  z-index: 1;
+
+  width: min(1100px, 100%);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+
+  background: var(--surface, #1a231c);
+  border: 1px solid rgba(197, 228, 106, .45);
+  box-shadow: 0 25px 90px rgba(0, 0, 0, .55);
+}
+
+.promotion-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  color: var(--text, #f3f1e8);
+  background: rgba(16, 22, 17, .9);
+  border: 1px solid rgba(197, 228, 106, .55);
+
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.promotion-modal__close:hover {
+  color: #101611;
+  background: var(--accent, #c5e46a);
+}
+
+.promotion-modal__close span {
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+
+.promotion-modal__close span:first-child {
+  transform: rotate(45deg);
+}
+
+.promotion-modal__close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.promotion-modal__content {
+  min-width: 0;
+}
+
+.promotion-modal__content .promotion-card {
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+
+  min-height: 0;
+  border: 0;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.promotion-modal__content .promotion-card:hover {
+  border-color: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
+.promotion-modal__content .promotion-card__image {
+  width: 100%;
+  height: min(78vh, 780px);
+  aspect-ratio: auto;
+}
+
+.promotion-modal__content .promotion-card__image img {
+  object-fit: contain;
+  background: #101611;
+}
+
+.promotion-modal__content .promotion-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: clamp(24px, 5vw, 65px);
+}
+
+.promotion-modal__content .promotion-card__body h2 {
+  font-size: clamp(25px, 3vw, 40px);
+}
+
+.promotion-modal__content .promotion-card__description {
+  min-height: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.promotion-modal__content .promotion-card__dates {
+  margin-top: 30px;
+  padding-top: 20px;
+  gap: 12px 20px;
+}
+
+.promotion-modal__content .promotion-card__dates span {
+  font-size: 12px;
+}
+
+.promotion-modal__content .promotion-card__dates strong {
+  font-size: 15px;
+}
+
+.promotion-modal__content .promotion-card__more {
+  display: none;
+}
+
+/* Блокування прокручування фону */
+
+body.promotion-modal-open {
+  overflow: hidden;
+}
+
+/* =========================================
+   АДАПТИВНІСТЬ
+   ========================================= */
+
+@media (max-width: 950px) {
+  .promotions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 600px) {
+  .promotions-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .promotions-main {
+    overflow: visible;
+    padding: 24px 16px 25px;
+  }
+
+  .promotions-heading {
+    margin-bottom: 22px;
+  }
+
+  .promotions-heading h1 {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+
+  .promotions-heading p {
+    font-size: 12px;
+  }
+
+  .promotions-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 18px;
+  }
+
+  .promotion-card__body {
+    padding: 15px;
+  }
+
+  .promotion-card__description {
+    min-height: 0;
+  }
+
+  .promotions-note {
+    line-height: 1.5;
+  }
+
+  .promotion-modal {
+    padding: 10px;
+  }
+
+  .promotion-modal__window {
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+
+  .promotion-modal__content .promotion-card {
+    grid-template-columns: 1fr;
+  }
+
+  .promotion-modal__content .promotion-card__image {
+    height: auto;
+    max-height: 55vh;
+    max-height: 55dvh;
+    aspect-ratio: 9 / 16;
+  }
+
+  .promotion-modal__content .promotion-card__body {
+    padding: 22px 18px;
+  }
+
+  .promotion-modal__content .promotion-card__body h2 {
+    font-size: 25px;
+  }
+
+  .promotion-modal__content .promotion-card__description {
+    font-size: 13px;
+  }
+
+  .promotion-modal__content .promotion-card__dates {
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+
+  .promotion-modal__close {
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+  }
+}

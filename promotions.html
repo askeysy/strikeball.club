@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101611">
+
+  <title>Акції — Strike Force Club</title>
+
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/promotions.css">
+</head>
+
+<body class="page promotions-page">
+
+  <!-- ШАПКА САЙТА -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Strike Force Club — головна">
+      <img src="img/Logo.png" alt="Strike Force Club">
+      <span>STRIKE FORCE CLUB</span>
+    </a>
+
+    <div class="site-menu">
+      <button
+        class="menu-button"
+        id="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span>Меню</span>
+        <span class="menu-button__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="menu-panel" id="site-menu" hidden>
+        <a href="AboutUs.html">Про клуб</a>
+        <a href="events.html">Календар ігор</a>
+        <a href="price.html">Ціни</a>
+        <a href="promotions.html" aria-current="page">Акції</a>
+        <a href="shop.html">Магазин</a>
+        <a href="workshop.html">Майстерня</a>
+        <a href="SocialMedia.html">Ми в соцмережах</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ОСНОВНИЙ ВМІСТ -->
+  <main class="promotions-main">
+
+    <section class="promotions-heading">
+      <div class="promotions-eyebrow">
+        <span></span>
+        STRIKE FORCE CLUB / SPECIAL OFFERS
+      </div>
+
+      <h1>АКЦІЇ <span>ТА СПЕЦІАЛЬНІ ПРОПОЗИЦІЇ</span></h1>
+
+      <p>
+        Вигідні пропозиції для гравців та резидентів клубу.
+        Обирай свою акцію та не пропускай можливість отримати більше.
+      </p>
+    </section>
+
+    <section class="promotions-grid" id="promotions-grid">
+
+      <!-- КАРТКА АКЦІЇ №1 -->
+      <article class="promotion-card" tabindex="0" role="button"
+        aria-label="Відкрити інформацію про акцію">
+
+        <div class="promotion-card__image">
+          <img src="img/promotions/promo-01.jpg" alt="Зображення першої акції">
+          <span class="promotion-status promotion-status--active">Чинна</span>
+        </div>
+
+        <div class="promotion-card__body">
+          <div class="promotion-card__topline">
+            <span class="promotion-card__number">PROMO / 01</span>
+            <span class="promotion-card__period">Термін дії</span>
+          </div>
+
+          <h2>З Новим Роком!</h2>
+
+          <p class="promotion-card__description">
+            Для нових відвідувачів:</br>
+До 20 грудня 2026 року включно гра в страйкбол безкоштовна, а на інші послуги діє знижка 50%.</br> </br>
+Для всіх гравців:</br>
+🎁 Відбудеться два розіграші:</br>
+сертифікат на 5000 грн на покупки у STRIKESHOP;</br>
+5000 грн на особистий рахунок у клубі.</br></br>
+З 1 до 20 грудня отримуй номер для участі за кожне відвідування.</br>
+Приводь друзів — і отримуй додатковий номер за кожного, хто відвідає арену вперше! Друзі також отримають номери для участі у розіграшах.</br></br>
+Розіграші - 27 грудня.</br>
+Запитання: у Telegram або за телефоном 0-777-762-545.
+          </p>
+
+          <div class="promotion-card__dates">
+            <span>Початок</span>
+            <strong>01.12.2026</strong>
+            <span>Завершення</span>
+            <strong>20.12.2026</strong>
+          </div>
+
+          <div class="promotion-card__more">
+            Детальніше
+            <span>↗</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- КАРТКА АКЦІЇ №2 -->
+      <!-- <article class="promotion-card" tabindex="0" role="button"
+        aria-label="Відкрити інформацію про акцію">
+
+        <div class="promotion-card__image">
+          <img src="img/promotions/promo-02.jpg" alt="Зображення другої акції">
+          <span class="promotion-status promotion-status--inactive">Нечинна</span>
+        </div>
+
+        <div class="promotion-card__body">
+          <div class="promotion-card__topline">
+            <span class="promotion-card__number">PROMO / 02</span>
+            <span class="promotion-card__period">Термін дії</span>
+          </div>
+
+          <h2>Назва другої акції</h2>
+
+          <p class="promotion-card__description">
+            Тут розміщується опис завершеної акції. Такі пропозиції
+            залишаються на сайті, щоб відвідувачі могли переглянути
+            попередні акції клубу.
+          </p>
+
+          <div class="promotion-card__dates">
+            <span>Початок</span>
+            <strong>ДД.ММ.РРРР</strong>
+            <span>Завершення</span>
+            <strong>ДД.ММ.РРРР</strong>
+          </div>
+
+          <div class="promotion-card__more">
+            Детальніше
+            <span>↗</span>
+          </div>
+        </div>
+      </article> -->
+
+      <!--
+        ЩОБ ДОДАТИ НОВУ АКЦІЮ:
+        1. Скопіюйте весь блок article.promotion-card.
+        2. Замініть назву, опис, дати та зображення.
+        3. Для чинної акції використовуйте:
+           promotion-status--active та текст "Чинна".
+        4. Для нечинної акції використовуйте:
+           promotion-status--inactive та текст "Нечинна".
+        5. Зображення зберігайте в img/promotions/ з пропорціями 9:16.
+      -->
+
+    </section>
+
+    <div class="promotions-note">
+      <span class="promotions-note__line"></span>
+      <span>Слідкуйте за оновленнями — попереду ще більше цікавих пропозицій.</span>
+    </div>
+
+  </main>
+
+  <!-- ПОВНОЕКРАННИЙ ПЕРЕГЛЯД -->
+  <div class="promotion-modal" id="promotion-modal" aria-hidden="true">
+    <div class="promotion-modal__backdrop"></div>
+
+    <div class="promotion-modal__window" role="dialog" aria-modal="true"
+      aria-label="Інформація про акцію">
+
+      <button class="promotion-modal__close" id="promotion-modal-close"
+        type="button" aria-label="Закрити">
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="promotion-modal__content" id="promotion-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ФУТЕР -->
+    <footer class="site-footer">
+      <div class="contact">
+        <div class="footer-label">Зв’язатися з нами</div>
+        <div class="contact__numbers">
+          <a href="tel:+380777762545">0 777 762 545</a>
+          <a href="tel:+380777545762">0 777 545 762</a>
+        </div>
+      </div>
+
+      <div class="social">
+        <div class="footer-label">Ми на зв’язку</div>
+        <div class="social__links">
+
+          <a href="https://maps.app.goo.gl/3d5Ba881Z7cYCSja7" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://t.me/+7k0w0xpc4kkwMjZi" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 3 2.8 10.4c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 6c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8L24 4.4C24.3 3.1 23.5 2.5 22 3Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/strikeforceclub" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="18" cy="6" r="1"/>
+            </svg>
+          </a>
+
+          <a href="https://www.youtube.com/@SFC.Airsoft" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.tiktok.com/@strikeforceclub" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.4v9.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.2 1.8 4 4.2 4.2v1Z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=61591764995091" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="scripts/promotions.js"></script>
+
+</body>
+</html>
