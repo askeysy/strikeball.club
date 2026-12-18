@@ -184,6 +184,28 @@
 
         </div>
     </main>
+	
+<!-- ВІКНО ПЕРЕГЛЯДУ ПОДІЇ -->
+<div class="event-modal" id="event-modal" aria-hidden="true">
+
+  <div class="event-modal__backdrop"></div>
+
+  <div class="event-modal__window"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Інформація про подію">
+
+    <button class="event-modal__close"
+            type="button"
+            aria-label="Закрити вікно">
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="event-modal__content" id="event-modal-content"></div>
+
+  </div>
+</div>
 
     <!-- FOOTER -->
     <footer class="site-footer">
@@ -472,6 +494,8 @@ function renderAnnouncements() {
     for (const game of visible) {
         const card = document.createElement("article");
         card.className = "event-card";
+        card.tabIndex = 0;
+        card.setAttribute("aria-label", `Відкрити подію: ${game.title}`);
 
         const content = document.createElement("div");
         content.className = "event-card__content";
@@ -584,10 +608,79 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+        closeEventModal();
         closeMenu();
-        menuButton.focus();
     }
 });
+
+
+/* =========================================
+   ПОВНОЕКРАННИЙ ПЕРЕГЛЯД ПОДІЙ
+   ========================================= */
+
+const eventModal = document.getElementById("event-modal");
+const eventModalContent = document.getElementById("event-modal-content");
+const eventModalClose = eventModal?.querySelector(".event-modal__close");
+const eventModalBackdrop = eventModal?.querySelector(".event-modal__backdrop");
+
+let previouslyFocusedEvent = null;
+
+function openEventModal(card) {
+    if (!eventModal || !eventModalContent || !card) return;
+
+    previouslyFocusedEvent = card;
+
+    const expandedCard = card.cloneNode(true);
+    expandedCard.removeAttribute("tabindex");
+    expandedCard.removeAttribute("aria-label");
+
+    eventModalContent.replaceChildren(expandedCard);
+    eventModal.classList.add("is-open");
+    eventModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("event-modal-open");
+
+    eventModalClose?.focus();
+}
+
+function closeEventModal() {
+    if (!eventModal?.classList.contains("is-open")) return;
+
+    eventModal.classList.remove("is-open");
+    eventModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("event-modal-open");
+    eventModalContent.replaceChildren();
+
+    if (previouslyFocusedEvent?.isConnected) {
+        previouslyFocusedEvent.focus();
+    }
+
+    previouslyFocusedEvent = null;
+}
+
+// Делегування подій: працює і після перемальовування календаря.
+listEl.addEventListener("click", (event) => {
+    // Посилання на реєстрацію продовжує працювати окремо.
+    if (event.target.closest("a")) return;
+
+    const card = event.target.closest(".event-card");
+    if (card) openEventModal(card);
+});
+
+listEl.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (event.target.closest("a")) return;
+
+    const card = event.target.closest(".event-card");
+    if (!card) return;
+
+    event.preventDefault();
+    openEventModal(card);
+});
+
+eventModalClose?.addEventListener("click", closeEventModal);
+eventModalBackdrop?.addEventListener("click", closeEventModal);
+
+
 </script>
 
 </body>
