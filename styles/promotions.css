@@ -575,3 +575,85 @@ body.promotion-modal-open {
     height: 40px;
   }
 }
+
+/* =========================================
+   ФІЛЬТРАЦІЯ АКЦІЙ
+   ========================================= */
+
+.promotions-filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin: 0 auto 24px;
+}
+
+.promotion-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 38px;
+  padding: 9px 18px;
+
+  color: var(--muted, #aeb8aa);
+  background: var(--surface, #1a231c);
+
+  border: 1px solid var(--border, rgba(243, 241, 232, .16));
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.promotion-filter:hover {
+  color: var(--text, #f3f1e8);
+  border-color: var(--accent, #c5e46a);
+}
+
+.promotion-filter.is-active {
+  color: #101611;
+  background: var(--accent, #c5e46a);
+  border-color: var(--accent, #c5e46a);
+}
+
+.filter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.filter-dot--active {
+  background: #a8d94e;
+}
+
+.filter-dot--inactive {
+  background: #929b91;
+}
+
+.promotion-filter.is-active .filter-dot {
+  background: #101611;
+}
+
+.promotion-card[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .promotions-filters {
+    gap: 7px;
+    margin-bottom: 19px;
+  }
+
+  .promotion-filter {
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+}
