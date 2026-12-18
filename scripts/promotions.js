@@ -1,5 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
   // =========================================
   // ВИПАДАЮЧЕ МЕНЮ
   // =========================================
@@ -24,20 +25,56 @@ document.addEventListener("DOMContentLoaded", () => {
         menuButton.setAttribute("aria-expanded", "false");
       }
     });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        menuPanel.hidden = true;
-        menuButton.setAttribute("aria-expanded", "false");
-      }
-    });
   }
 
   // =========================================
-  // ПОВНОЕКРАННІ КАРТКИ АКЦІЙ
+  // ФІЛЬТРАЦІЯ АКЦІЙ
   // =========================================
 
   const cards = document.querySelectorAll(".promotion-card");
+  const filterButtons = document.querySelectorAll(".promotion-filter");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+
+      // Активна кнопка
+      filterButtons.forEach((item) => {
+        const isActive = item === button;
+
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+
+      // Показуємо потрібні картки
+      cards.forEach((card) => {
+        const isActivePromotion = !!card.querySelector(
+          ".promotion-status--active"
+        );
+
+        const isInactivePromotion = !!card.querySelector(
+          ".promotion-status--inactive"
+        );
+
+        let showCard = false;
+
+        if (filter === "all") {
+          showCard = true;
+        } else if (filter === "active") {
+          showCard = isActivePromotion;
+        } else if (filter === "inactive") {
+          showCard = isInactivePromotion;
+        }
+
+        card.hidden = !showCard;
+      });
+    });
+  });
+
+  // =========================================
+  // ПОВНОЕКРАННИЙ ПЕРЕГЛЯД
+  // =========================================
+
   const modal = document.getElementById("promotion-modal");
   const modalContent = document.getElementById("promotion-modal-content");
   const closeButton = document.getElementById("promotion-modal-close");
@@ -48,11 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let previousCard = null;
 
   function openPromotion(card) {
-    if (!card) return;
+    if (!card || card.hidden) return;
 
     previousCard = card;
 
-    // Копіюємо вміст вибраної картки
     const expandedCard = card.cloneNode(true);
 
     expandedCard.removeAttribute("tabindex");
@@ -63,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
+
     document.body.classList.add("promotion-modal-open");
 
     closeButton.focus();
@@ -73,23 +110,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+
     document.body.classList.remove("promotion-modal-open");
 
     modalContent.replaceChildren();
 
-    if (previousCard) {
+    if (previousCard && !previousCard.hidden) {
       previousCard.focus();
-      previousCard = null;
+    } else {
+      const activeFilter = document.querySelector(
+        ".promotion-filter.is-active"
+      );
+
+      if (activeFilter) {
+        activeFilter.focus();
+      }
     }
+
+    previousCard = null;
   }
 
-  // Відкриття картки натисканням миші
+  // Відкриття карток
   cards.forEach((card) => {
     card.addEventListener("click", () => {
       openPromotion(card);
     });
 
-    // Відкриття клавішами Enter та Space
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -97,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Якщо зображення відсутнє — залишаємо оформлений фон
+    // Обробка відсутнього зображення
     const image = card.querySelector(".promotion-card__image img");
 
     if (image) {
@@ -107,16 +153,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Закриття кнопкою X
+  // Закриття кнопкою
   closeButton.addEventListener("click", closePromotion);
 
-  // Закриття натисканням на затемнену область
+  // Закриття натисканням на фон
   backdrop.addEventListener("click", closePromotion);
 
-  // Закриття клавішею Escape
+  // Escape: закриває перегляд і меню
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closePromotion();
+
+      if (menuPanel && menuButton) {
+        menuPanel.hidden = true;
+        menuButton.setAttribute("aria-expanded", "false");
+      }
     }
   });
+
 });
