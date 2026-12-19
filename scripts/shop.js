@@ -375,66 +375,128 @@
     }
     return matches.length === 1 ? matches[0] : "";
   }
-    function convertDriveImageUrl(url) {
-  if (!url) return "";
+ 
+   // =========================================================
+  // ОБРАБОТКА ФОТОГРАФИЙ GOOGLE DRIVE
+  // =========================================================
 
-  url = String(url).trim();
+  function getDriveFileId(url) {
+    if (!url) return "";
 
-  // Извлекаем ID файла Google Drive
-  let fileId = "";
+    const value = String(url).trim();
 
-  const patterns = [
-    /[?&]id=([a-zA-Z0-9_-]+)/,
-    /\/file\/d\/([a-zA-Z0-9_-]+)/,
-    /\/d\/([a-zA-Z0-9_-]+)/
-  ];
+    const patterns = [
+      /[?&]id=([a-zA-Z0-9_-]+)/,
+      /\/file\/d\/([a-zA-Z0-9_-]+)/,
+      /\/d\/([a-zA-Z0-9_-]+)/
+    ];
 
-  for (const pattern of patterns) {
-    const match = url.match(pattern);
+    for (const pattern of patterns) {
+      const match = value.match(pattern);
 
-    if (match) {
-      fileId = match[1];
-      break;
+      if (match) return match[1];
     }
+
+    return "";
   }
 
-  // Если это ссылка Google Drive — преобразуем её
-  if (fileId && url.includes("drive.google.com")) {
-    return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`;
+  function convertDriveImageUrl(url) {
+    if (!url) return "";
+
+    url = String(url).trim();
+
+    const fileId = getDriveFileId(url);
+
+    if (fileId && url.includes("drive.google.com")) {
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`;
+    }
+
+    return url;
   }
 
-  // Остальные ссылки оставляем без изменений
-  return url;
-}
+  // Создаём несколько вариантов ссылки на одну фотографию.
+  function getImageCandidates(url) {
+    if (!url) return [];
 
-function normalizeApiImages(value, mainImage) {
-  const source = [];
+    const fileId = getDriveFileId(url);
 
-  if (Array.isArray(value)) {
-    value.forEach(item => {
-      if (item != null) {
-        source.push(...String(item).split(/[\n,]+/));
+    if (!fileId || !String(url).includes("drive.google.com")) {
+      return [String(url)];
+    }
+
+    return [
+      `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`,
+      `https://lh3.googleusercontent.com/d/${fileId}=w1200`,
+      `https://drive.google.com/uc?export=view&id=${fileId}`
+    ];
+  }
+
+  // Загружаем фотографию с автоматической сменой адреса при ошибке.
+  function loadProductImage(img, url, onFinalError) {
+    const candidates = getImageCandidates(url);
+
+    let currentIndex = 0;
+
+    img.onerror = null;
+
+    if (!candidates.length) {
+      if (onFinalError) onFinalError();
+      return;
+    }
+
+    img.onerror = function () {
+      currentIndex++;
+
+      if (currentIndex < candidates.length) {
+        console.warn(
+          "Повторная попытка загрузки фотографии:",
+          candidates[currentIndex]
+        );
+
+        img.src = candidates[currentIndex];
+      } else {
+        console.error(
+          "Не удалось загрузить фотографию:",
+          url
+        );
+
+        img.removeAttribute("src");
+
+        if (onFinalError) onFinalError();
       }
-    });
-  } else if (value != null) {
-    source.push(...String(value).split(/[\n,]+/));
+    };
+
+    img.src = candidates[0];
   }
 
-  if (mainImage) {
-    source.unshift(String(mainImage));
+  function normalizeApiImages(value, mainImage) {
+    const source = [];
+
+    if (Array.isArray(value)) {
+      value.forEach(item => {
+        if (item != null) {
+          source.push(...String(item).split(/[\n,]+/));
+        }
+      });
+    } else if (value != null) {
+      source.push(...String(value).split(/[\n,]+/));
+    }
+
+    if (mainImage) {
+      source.unshift(String(mainImage));
+    }
+
+    return [
+      ...new Set(
+        source
+          .map(url => url.trim())
+          .filter(Boolean)
+          .map(convertDriveImageUrl)
+          .filter(Boolean)
+      )
+    ];
   }
-
-  return [
-    ...new Set(
-      source
-        .map(url => url.trim())
-        .filter(Boolean)
-        .map(convertDriveImageUrl)
-        .filter(Boolean)
-    )
-  ];
-}
-
+ 
   // =========================================================
   // ЗАГРУЗКА ТОВАРОВ ИЗ GOOGLE SHEETS API
   // =========================================================
@@ -651,24 +713,25 @@ function normalizeApiImages(value, mainImage) {
 
       const image = document.createElement("img");
 
-      image.alt = product.name;
+            image.alt = product.name;
       image.loading = "lazy";
+      image.decoding = "async";
 
       if (product.image) {
-        image.src = product.image;
+        loadProductImage(
+          image,
+          product.image,
+          () => {
+            imageBox.classList.add(
+              "product-card__image--missing"
+            );
+          }
+        );
       } else {
         imageBox.classList.add(
           "product-card__image--missing"
         );
       }
-
-      image.addEventListener("error", () => {
-        imageBox.classList.add(
-          "product-card__image--missing"
-        );
-
-        image.removeAttribute("src");
-      }, { once: true });
 
       imageBox.append(image);
 
@@ -947,10 +1010,20 @@ function normalizeApiImages(value, mainImage) {
       currentGalleryIndex = 0;
     }
 
-    galleryImage.src =
-      images[currentGalleryIndex];
+        galleryImage.alt = currentProduct.name;
+    galleryImage.decoding = "async";
 
-    galleryImage.alt = currentProduct.name;
+    loadProductImage(
+      galleryImage,
+      images[currentGalleryIndex],
+      () => {
+        galleryImage.alt =
+          "Не вдалося завантажити фото товару";
+
+        galleryCounter.textContent =
+          "Помилка завантаження фото";
+      }
+    );
 
     galleryCounter.textContent =
       `${currentGalleryIndex + 1} / ${images.length}`;
@@ -978,8 +1051,11 @@ function normalizeApiImages(value, mainImage) {
 
       const image = document.createElement("img");
 
-      image.src = src;
-      image.alt = "";
+            image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+
+      loadProductImage(image, src);
 
       button.append(image);
 
