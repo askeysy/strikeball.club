@@ -375,21 +375,65 @@
     }
     return matches.length === 1 ? matches[0] : "";
   }
-    function normalizeApiImages(value, mainImage) {
-    const source = [];
+    function convertDriveImageUrl(url) {
+  if (!url) return "";
 
-    if (Array.isArray(value)) {
-      value.forEach(item => {
-        if (item != null) source.push(...String(item).split(/[\n,]+/));
-      });
-    } else if (value != null) {
-      source.push(...String(value).split(/[\n,]+/));
+  url = String(url).trim();
+
+  // Извлекаем ID файла Google Drive
+  let fileId = "";
+
+  const patterns = [
+    /[?&]id=([a-zA-Z0-9_-]+)/,
+    /\/file\/d\/([a-zA-Z0-9_-]+)/,
+    /\/d\/([a-zA-Z0-9_-]+)/
+  ];
+
+  for (const pattern of patterns) {
+    const match = url.match(pattern);
+
+    if (match) {
+      fileId = match[1];
+      break;
     }
-
-    if (mainImage) source.unshift(String(mainImage));
-
-    return [...new Set(source.map(url => url.trim()).filter(Boolean))];
   }
+
+  // Если это ссылка Google Drive — преобразуем её
+  if (fileId && url.includes("drive.google.com")) {
+    return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`;
+  }
+
+  // Остальные ссылки оставляем без изменений
+  return url;
+}
+
+function normalizeApiImages(value, mainImage) {
+  const source = [];
+
+  if (Array.isArray(value)) {
+    value.forEach(item => {
+      if (item != null) {
+        source.push(...String(item).split(/[\n,]+/));
+      }
+    });
+  } else if (value != null) {
+    source.push(...String(value).split(/[\n,]+/));
+  }
+
+  if (mainImage) {
+    source.unshift(String(mainImage));
+  }
+
+  return [
+    ...new Set(
+      source
+        .map(url => url.trim())
+        .filter(Boolean)
+        .map(convertDriveImageUrl)
+        .filter(Boolean)
+    )
+  ];
+}
 
   // =========================================================
   // ЗАГРУЗКА ТОВАРОВ ИЗ GOOGLE SHEETS API
@@ -406,7 +450,7 @@
       : "";
 
     const images = normalizeApiImages(item.images, item.image);
-    const image = String(item.image || images[0] || "").trim();
+	const image = images[0] || "";
 
     return {
       id: item.article || index,
