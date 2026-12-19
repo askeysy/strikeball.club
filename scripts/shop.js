@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -6,7 +5,11 @@
   // НАСТРОЙКИ
   // =========================================================
 
-  // Адрес Cloudflare Worker, а не Google Apps Script.
+  // API каталога Google Apps Script (только чтение товаров).
+  const CATALOG_API_URL =
+    "https://script.google.com/macros/s/AKfycbzXwBeSGbmqiS0AyfLUIhb35gQvVeiHiGnIuRz6astLS1ytioh9kiSu92V7nf6MUCWw6A/exec";
+
+  // Cloudflare Worker для отправки заказов. Не заменять адресом каталога.
   const GOOGLE_SCRIPT_URL =
     "https://sfc-shop-orders.sfc-airsoft.workers.dev";
 
@@ -90,7 +93,6 @@
   // ЭЛЕМЕНТЫ СТРАНИЦЫ
   // =========================================================
 
-  const productData = document.getElementById("product-data");
   const productGrid = document.getElementById("product-grid");
   const emptyState = document.getElementById("shop-empty");
 
@@ -156,7 +158,6 @@
   // =========================================================
 
   const requiredElements = [
-    productData,
     productGrid,
     emptyState,
     searchInput,
@@ -241,45 +242,236 @@
   }
 
   // =========================================================
-  // ЗАГРУЗКА ТОВАРОВ ИЗ HTML
+  // СОПОСТАВЛЕНИЕ КАТЕГОРИЙ GOOGLE SHEETS С КОДАМИ МАГАЗИНА
   // =========================================================
 
-  function readProducts() {
-    const items = productData.querySelectorAll(".product-data");
+  function categoryAliases() {
+    return {
+      weapons: [
+        "зброя", "страйкбольна зброя", "приводи", "привод",
+        "оружие", "страйкбольное оружие", "реплики"
+      ],
+      consumables: [
+        "розхідники", "расходники", "живлення", "витратні матеріали",
+        "кульки та газ", "боєприпаси", "боеприпасы"
+      ],
+      accessories: [
+        "магазини та обвіс", "магазины и обвес", "обвіс", "обвес",
+        "зовнішній тюнінг", "внешний тюнинг", "аксесуари", "аксессуары"
+      ],
+      parts: [
+        "запчастини", "запчасти", "внутрішній тюнінг", "внутренний тюнинг",
+        "деталі та запчастини", "детали и запчасти"
+      ],
+      protection: [
+        "захист", "защита", "безпека", "безопасность", "засоби захисту"
+      ],
+      tactical: [
+        "тактичне спорядження", "тактическое снаряжение", "спорядження",
+        "экипировка", "екіпірування"
+      ],
+      clothing: [
+        "форма", "одяг", "одежда", "взуття", "обувь", "зв'язок",
+        "одяг, взуття та зв'язок", "форма, взуття та зв'язок"
+      ],
+      discounts: ["знижки", "скидки", "акції", "акции"]
+    };
+  }
 
-    products = Array.from(items).map((item, index) => {
-      const name =
-        item.querySelector(".product-data__name")
-          ?.textContent.trim() || "Товар";
+  function subcategoryAliases() {
+    return {
+      weapons: {
+        aeg: ["aeg", "електропневматична", "електропривод", "электропривод", "електрична"],
+        gas: ["gbb", "gnb", "газова", "газовый привод", "газові приводи"],
+        spring: ["spring", "спрінгова", "пружинна", "пружинный привод"],
+        hpa: ["hpa", "пвт", "пневмосистема", "пневматична система"]
+      },
+      consumables: {
+        bb: ["кульки", "шары", "bb", "b b"],
+        gas: ["газ", "балончики", "газ та балончики", "газовые баллоны"],
+        batteries: ["акумулятори", "аккумуляторы", "зарядні пристрої", "зарядные устройства", "батареї"],
+        pyrotechnics: ["піротехніка", "пиротехника", "гранати", "гранаты", "дим"]
+      },
+      accessories: {
+        magazines: ["магазини", "магазин", "магазины", "магазині"],
+        sights: ["приціли", "прицелы", "приціл", "прицел", "оптика", "коліматори", "коллиматоры"],
+        tacticalAccessories: ["тактичний обвіс", "тактический обвес", "обвіс", "обвес", "кріплення", "крепления"]
+      },
+      parts: {
+        gearbox: ["деталі гірбокса", "детали гирбокса", "гірбокс", "гирбокс", "gearbox"],
+        barrelGroup: ["ствольна група", "ствольная группа", "стволи", "ствол", "hop-up", "хоп-ап"],
+        motors: ["мотори", "моторы", "корпуси", "корпуса", "двигуни", "двигатели"]
+      },
+      protection: {
+        eye: ["захист очей", "защита глаз", "окуляри", "очки", "маскировочные очки"],
+        face: ["захист обличчя", "защита лица", "захист голови", "защита головы", "маски", "маска"],
+        body: ["захист тіла", "защита тела", "рукавиці", "перчатки", "наколінники", "налокітники"]
+      },
+      tactical: {
+        loadBearing: ["розвантажувальні системи", "разгрузочные системы", "розвантаження", "разгрузки", "плитоноски"],
+        pouches: ["підсумки", "подсумки", "сумки", "підсумок"],
+        transport: ["транспортування", "транспортировка", "чохли", "кейси", "сумки для транспортування"]
+      },
+      clothing: {
+        clothes: ["одяг", "одежда", "форма", "куртки", "штани", "брюки"],
+        footwear: ["взуття", "обувь", "черевики", "ботинки", "кросівки", "кроссовки"],
+        communication: ["зв'язок та навігація", "связь и навигация", "зв'язок", "связь", "рації", "рации", "навігація"]
+      }
+    };
+  }
 
-      const description =
-        item.querySelector(".product-data__description")
-          ?.textContent.trim() || "";
+  function normalizeCategoryValue(value) {
+    return normalizeText(value)
+      .replace(/[’‘`]/g, "'")
+      .replace(/[()]/g, " ")
+      .replace(/[\s_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
 
-      const imageList = (
-        item.dataset.images || item.dataset.image || ""
-      )
-        .split(",")
-        .map(path => path.trim())
-        .filter(Boolean);
+  function findAliasMatch(value, aliases) {
+    const normalized = normalizeCategoryValue(value);
+    if (!normalized) return null;
 
-      const uniqueImages = [...new Set(imageList)];
+    for (const [id, names] of Object.entries(aliases)) {
+      if (normalized === normalizeCategoryValue(id)) return id;
+      if (names.some(name => normalized === normalizeCategoryValue(name))) return id;
+    }
+    return null;
+  }
 
-      return {
-        id: index,
-        name,
-        description,
-        category: item.dataset.category || "",
-        subcategory: item.dataset.subcategory || "",
-        keywords: item.dataset.keywords || "",
-        article: item.dataset.article || "",
-        price: Number(item.dataset.price) || 0,
-        images: uniqueImages,
-        image: item.dataset.image || uniqueImages[0] || ""
-      };
-    });
+  function mapApiCategory(value) {
+    const normalized = normalizeCategoryValue(value);
+    if (!normalized) return "";
+    if (categories[normalized]) return normalized;
+    return findAliasMatch(normalized, categoryAliases()) || "";
+  }
 
-    products.sort((a, b) => a.price - b.price);
+  function mapApiSubcategory(categoryId, value) {
+    const normalized = normalizeCategoryValue(value);
+    if (!normalized) return "";
+
+    const known = categories[categoryId]?.subcategories || {};
+    if (Object.prototype.hasOwnProperty.call(known, normalized)) return normalized;
+
+    const aliases = subcategoryAliases()[categoryId] || {};
+    for (const [id, names] of Object.entries(aliases)) {
+      if (normalized === normalizeCategoryValue(id) ||
+          normalized === normalizeCategoryValue(known[id]) ||
+          names.some(name => normalized === normalizeCategoryValue(name))) {
+        return id;
+      }
+    }
+    return "";
+  }
+
+  function inferCategoryFromSubcategory(value) {
+    const normalized = normalizeCategoryValue(value);
+    if (!normalized) return "";
+
+    const matches = [];
+    for (const categoryId of Object.keys(categories)) {
+      if (mapApiSubcategory(categoryId, normalized)) matches.push(categoryId);
+    }
+    return matches.length === 1 ? matches[0] : "";
+  }
+    function normalizeApiImages(value, mainImage) {
+    const source = [];
+
+    if (Array.isArray(value)) {
+      value.forEach(item => {
+        if (item != null) source.push(...String(item).split(/[\n,]+/));
+      });
+    } else if (value != null) {
+      source.push(...String(value).split(/[\n,]+/));
+    }
+
+    if (mainImage) source.unshift(String(mainImage));
+
+    return [...new Set(source.map(url => url.trim()).filter(Boolean))];
+  }
+
+  // =========================================================
+  // ЗАГРУЗКА ТОВАРОВ ИЗ GOOGLE SHEETS API
+  // =========================================================
+
+  function mapApiProduct(item, index) {
+    let category = mapApiCategory(item.category);
+    const rawSubcategory = item.subcategory || "";
+
+    if (!category) category = inferCategoryFromSubcategory(rawSubcategory);
+
+    const subcategory = category
+      ? mapApiSubcategory(category, rawSubcategory)
+      : "";
+
+    const images = normalizeApiImages(item.images, item.image);
+    const image = String(item.image || images[0] || "").trim();
+
+    return {
+      id: item.article || index,
+      name: String(item.name || "Товар без назви").trim(),
+      description: String(item.description || "").trim(),
+      category: category || "",
+      subcategory: subcategory || "",
+      keywords: String(item.keywords || "").trim(),
+      article: String(item.article || "").trim(),
+      price: Number(item.price) || 0,
+      quantity: Number(item.quantity) || 0,
+      images,
+      image,
+      sortOrder: Number(item.sortOrder) || index
+    };
+  }
+
+  async function loadProducts() {
+    productGrid.hidden = true;
+    emptyState.hidden = true;
+    resultsTitle.textContent = "Завантаження товарів...";
+    resultsCount.textContent = "";
+
+    try {
+      const response = await fetch(CATALOG_API_URL, {
+        method: "GET",
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error(`Помилка завантаження каталогу: HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (!data || data.success !== true || !Array.isArray(data.products)) {
+        throw new Error("API каталогу повернув дані у невідомому форматі.");
+      }
+
+      products = data.products
+        .map(mapApiProduct)
+        .filter(product => product.name && product.price > 0);
+
+      products.sort((a, b) => a.price - b.price);
+
+      renderProducts();
+
+      console.info(
+        `Каталог SFC завантажено: ${products.length} товар(ів).`,
+        data.updatedAt ? `Оновлено: ${data.updatedAt}` : ""
+      );
+
+    } catch (error) {
+      console.error("Помилка завантаження каталогу SFC:", error);
+      products = [];
+      renderProducts();
+
+      const message = emptyState.querySelector("p");
+      if (message) {
+        message.textContent =
+          "Не вдалося завантажити каталог. Перевірте з'єднання та спробуйте оновити сторінку.";
+      }
+      resultsTitle.textContent = "Помилка завантаження";
+      resultsCount.textContent = "";
+    }
   }
 
   // =========================================================
@@ -524,7 +716,8 @@
   }
 
   // =========================================================
-  // ВЫБОР ОСНОВНОГО РАЗДЕЛА
+  
+    // ВЫБОР ОСНОВНОГО РАЗДЕЛА
   // =========================================================
 
   categoryButtons.forEach(button => {
@@ -884,7 +1077,7 @@
 
         const response = await fetch(
           GOOGLE_SCRIPT_URL,
-          {
+		            {
             method: "POST",
 
             headers: {
@@ -1080,8 +1273,6 @@
   // ИНИЦИАЛИЗАЦИЯ
   // =========================================================
 
-  readProducts();
-
-  renderProducts();
+  loadProducts();
 
 })();
