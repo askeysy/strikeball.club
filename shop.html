@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/shop.css">
 
-  <script src="scripts/shop.js" defer></script>
+  <script src="scripts/shop.js?v=20261231-categories" defer></script>
 </head>
 
 <body>
@@ -82,41 +82,10 @@
 
       <!-- ОСНОВНІ РОЗДІЛИ -->
       <nav class="shop-categories" id="shop-categories" aria-label="Категорії товарів">
-        <button class="category-button is-active" type="button" data-category="all">
+        <button class="category-button is-active" type="button" data-category="all" aria-pressed="true">
           Усі товари
         </button>
-
-        <button class="category-button" type="button" data-category="weapons">
-          Страйкбольна зброя (приводи)
-        </button>
-
-        <button class="category-button" type="button" data-category="consumables">
-          Розхідники та живлення
-        </button>
-
-        <button class="category-button" type="button" data-category="accessories">
-          Магазини та обвіс (зовнішній тюнінг)
-        </button>
-
-        <button class="category-button" type="button" data-category="parts">
-          Запчастини та внутрішній тюнінг
-        </button>
-
-        <button class="category-button" type="button" data-category="protection">
-          Захист (безпека)
-        </button>
-
-        <button class="category-button" type="button" data-category="tactical">
-          Тактичне спорядження
-        </button>
-
-        <button class="category-button" type="button" data-category="clothing">
-          Форма, взуття та зв'язок
-        </button>
-
-        <button class="category-button category-button--discount" type="button" data-category="discounts">
-          Знижки
-        </button>
+        <!-- Категорії та підкатегорії додає shop.js із даних Google Sheets API. -->
       </nav>
 
       <!-- ПІДРОЗДІЛИ -->
