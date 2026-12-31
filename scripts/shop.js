@@ -22,6 +22,34 @@
   // C — категорія, D — підкатегорія. Не підміняємо назви таблиці старими кодами.
   const categories = new Map();
 
+  // Порядок узгоджених розділів. Назви кнопок завжди надходять із C/D.
+  // Нові назви, яких немає в списку, показуємо після відомих за абеткою.
+  const CATEGORY_PREFERRED_ORDER = [
+    ["Страйкбольна зброя (приводи)", [
+      "Електропневматична (AEG)", ["Газова (GBB/GNB)", "Газова (GBB / GNB)"],
+      ["Пружинна (Spring)", "Спрінгова (пружинна)", "Spring"], ["HPA", "ПВТ-системи (HPA)"]
+    ]],
+    ["Розхідники та живлення", [
+      "Кульки", "Газ та балончики", ["Акумулятори/зарядні", "Акумулятори та зарядні пристрої"], "Піротехніка"
+    ]],
+    [["Магазини та обвіс", "Магазини та обвіс (зовнішній тюнінг)"], [
+      "Магазини", "Приціли", "Тактичний обвіс"
+    ]],
+    ["Запчастини та внутрішній тюнінг", [
+      ["Гірбокс", "Деталі гірбокса"], "Ствольна група", ["Мотори/корпуси", "Мотори та корпуси"]
+    ]],
+    ["Захист (безпека)", [
+      ["Очі", "Захист очей"], ["Обличчя/голова", "Захист обличчя та голови"], ["Тіло", "Захист тіла"]
+    ]],
+    ["Тактичне спорядження", [
+      "Розвантажувальні системи", "Підсумки", "Транспортування"
+    ]],
+    ["Форма, взуття та зв’язок", [
+      "Одяг", "Взуття", ["Зв’язок/навігація", "Зв'язок та навігація"]
+    ]],
+    ["Знижки", []]
+  ];
+
   // =========================================================
   // ЭЛЕМЕНТЫ СТРАНИЦЫ
   // =========================================================
@@ -192,10 +220,32 @@
     return label ? "subcategory:" + normalizeText(label) : "";
   }
 
-  function sortedCategoryEntries(entries, labelOf) {
-    return Array.from(entries).sort((a, b) =>
-      labelOf(a).localeCompare(labelOf(b), "uk-UA", { sensitivity: "base" })
+  function preferredRank(label, preferred) {
+    const normalized = normalizeText(cleanCategoryLabel(label));
+    const rank = preferred.findIndex(group =>
+      (Array.isArray(group) ? group : [group]).some(name =>
+        normalizeText(cleanCategoryLabel(name)) === normalized
+      )
     );
+    return rank < 0 ? preferred.length : rank;
+  }
+
+  function sortedCategoryEntries(entries, labelOf, preferred = []) {
+    return Array.from(entries).sort((a, b) => {
+      const aLabel = labelOf(a);
+      const bLabel = labelOf(b);
+      return preferredRank(aLabel, preferred) - preferredRank(bLabel, preferred) ||
+        aLabel.localeCompare(bLabel, "uk-UA", { sensitivity: "base" });
+    });
+  }
+
+  function preferredSubcategories(categoryId) {
+    const group = CATEGORY_PREFERRED_ORDER.find(([labels]) =>
+      (Array.isArray(labels) ? labels : [labels]).some(label =>
+        categoryKey(label) === categoryId
+      )
+    );
+    return group ? group[1] : [];
   }
 
   function rebuildCategories() {
@@ -247,7 +297,8 @@
 
     appendButton("all", "Усі товари");
 
-    sortedCategoryEntries(categories.entries(), entry => entry[1].title)
+    sortedCategoryEntries(categories.entries(), entry => entry[1].title,
+      CATEGORY_PREFERRED_ORDER.map(entry => entry[0]))
       .forEach(([id, category]) => {
         appendButton(id, category.title, normalizeText(category.title) === "знижки");
       });
@@ -268,15 +319,76 @@
 
     if (Array.isArray(value)) {
       value.forEach(item => {
-        if (item != null) source.push(...String(item).split(/[\n,]+/));
+        if (item != null) source.push(...String(item).split(/[;\n\r,]+/));
       });
     } else if (value != null) {
-      source.push(...String(value).split(/[\n,]+/));
+      source.push(...String(value).split(/[;\n\r,]+/));
     }
 
     if (mainImage) source.unshift(String(mainImage));
 
     return [...new Set(source.map(url => url.trim()).filter(Boolean))];
+  }
+
+  // =========================================================
+  // ЗОБРАЖЕННЯ: Google Drive та звичайні URL
+  // =========================================================
+
+  function productImageCandidates(value, width) {
+    const source = String(value || "").trim();
+    if (!source) return [];
+
+    let url;
+    try {
+      url = new URL(source);
+    } catch (_) {
+      return [source];
+    }
+
+    if (url.protocol !== "https:" ||
+        !["drive.google.com", "drive.usercontent.google.com"].includes(url.hostname)) {
+      return [source];
+    }
+
+    const filePath = url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/);
+    const knownEndpoint = /^\/(?:uc|thumbnail|open|download)\/?$/.test(url.pathname);
+    const id = filePath ? filePath[1] : knownEndpoint ? url.searchParams.get("id") : "";
+    if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) return [source];
+
+    const resourceKey = url.searchParams.get("resourcekey");
+    const keyParam = resourceKey ? "&resourcekey=" + encodeURIComponent(resourceKey) : "";
+    const fileID = encodeURIComponent(id);
+    const thumbnail = "https://drive.google.com/thumbnail?id=" + fileID +
+      "&sz=w" + width + keyParam;
+    const original = "https://drive.google.com/uc?export=view&id=" + fileID + keyParam;
+    // /file/d/.../view and /open return HTML, not an image.
+    const originalIsImageEndpoint = /^\/(?:uc|thumbnail|download)\/?$/.test(url.pathname);
+    return [...new Set([thumbnail, original, ...(originalIsImageEndpoint ? [source] : [])])];
+  }
+
+  function setCatalogImage(image, source, width, onUnavailable) {
+    const candidates = productImageCandidates(source, width);
+    let index = 0;
+    image.onerror = null;
+    image.referrerPolicy = "no-referrer";
+
+    function unavailable() {
+      image.onerror = null;
+      image.removeAttribute("src");
+      if (onUnavailable) onUnavailable();
+    }
+
+    if (!candidates.length) {
+      unavailable();
+      return;
+    }
+
+    image.onerror = () => {
+      index++;
+      if (index < candidates.length) image.src = candidates[index];
+      else unavailable();
+    };
+    image.src = candidates[0];
   }
 
   // =========================================================
@@ -294,7 +406,7 @@
     const subcategory = subcategoryKey(subcategoryTitle);
 
     const images = normalizeApiImages(item.images, item.image);
-    const image = String(item.image || images[0] || "").trim();
+    const image = String(item.image || "").trim() || images[0] || "";
 
     return {
       id: item.article || index,
@@ -396,7 +508,8 @@
 
     sortedCategoryEntries(
       categories.get(selectedCategory).subcategories.entries(),
-      entry => entry[1]
+      entry => entry[1],
+      preferredSubcategories(selectedCategory)
     ).forEach(([id, title]) => {
       const button = createElement(
         "button",
@@ -502,21 +615,9 @@
       image.alt = product.name;
       image.loading = "lazy";
 
-      if (product.image) {
-        image.src = product.image;
-      } else {
-        imageBox.classList.add(
-          "product-card__image--missing"
-        );
-      }
-
-      image.addEventListener("error", () => {
-        imageBox.classList.add(
-          "product-card__image--missing"
-        );
-
-        image.removeAttribute("src");
-      }, { once: true });
+      setCatalogImage(image, product.image, 640, () => {
+        imageBox.classList.add("product-card__image--missing");
+      });
 
       imageBox.append(image);
 
@@ -761,6 +862,7 @@
     galleryThumbs.replaceChildren();
 
     if (!images.length) {
+      galleryImage.onerror = null;
       galleryImage.removeAttribute("src");
 
       galleryImage.alt =
@@ -779,10 +881,10 @@
       currentGalleryIndex = 0;
     }
 
-    galleryImage.src =
-      images[currentGalleryIndex];
-
     galleryImage.alt = currentProduct.name;
+    setCatalogImage(galleryImage, images[currentGalleryIndex], 1600, () => {
+      galleryImage.alt = "Фото товару недоступне";
+    });
 
     galleryCounter.textContent =
       `${currentGalleryIndex + 1} / ${images.length}`;
@@ -810,8 +912,11 @@
 
       const image = document.createElement("img");
 
-      image.src = src;
       image.alt = "";
+      image.loading = "lazy";
+      setCatalogImage(image, src, 200, () => {
+        image.alt = "Фото недоступне";
+      });
 
       button.append(image);
 
