@@ -13,7 +13,124 @@
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/shop.css">
 
-  <script src="scripts/shop.js?v=20261231-category-price" defer></script>
+  <style id="sfc-shop-list-controls">
+    .shop-page .shop-results-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      scroll-margin-block-start: calc(var(--sfc-shop-header-offset, 0px) + 12px);
+    }
+    .shop-page .shop-results-heading > h2 {
+      margin: 0;
+      min-width: 0;
+    }
+    .shop-list-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-inline-start: auto;
+      max-width: 100%;
+    }
+    #shop-results-count {
+      white-space: nowrap;
+    }
+    .shop-sort-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+      color: #dce2d5;
+      font-size: 14px;
+    }
+    #shop-sort {
+      min-width: 0;
+      max-width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      background: #1b231b;
+      color: #edf2e8;
+      border: 1px solid #4b5844;
+      border-radius: 9px;
+      font: inherit;
+      color-scheme: dark;
+      cursor: pointer;
+    }
+    #shop-sort:disabled {
+      opacity: .6;
+      cursor: default;
+    }
+    #shop-sort:focus-visible, .shop-list-navigation button:focus-visible {
+      outline: 2px solid #c7e879;
+      outline-offset: 3px;
+    }
+    .shop-list-navigation {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right, 0px));
+      bottom: calc(var(--sfc-shop-footer-offset, 0px) + 14px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      gap: 8px;
+      z-index: 30;
+    }
+    .shop-list-navigation[hidden],
+    body.shop-modal-open .shop-list-navigation {
+      display: none !important;
+    }
+    .shop-list-navigation button {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid #65784a;
+      border-radius: 50%;
+      background: #202b1e;
+      color: #c7e879;
+      font: 600 25px/1 system-ui, sans-serif;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, .28);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    @media (hover: hover) {
+      .shop-list-navigation button:hover {
+        background: #c7e879;
+        color: #141a10;
+      }
+    }
+    #product-grid .product-card:last-child {
+      scroll-margin-block-end: calc(var(--sfc-shop-footer-offset, 0px) + 12px);
+    }
+    @media (max-width: 640px) {
+      .shop-list-tools {
+        width: 100%;
+        margin-inline-start: 0;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .shop-sort-control {
+        flex: 1 1 100%;
+      }
+      #shop-sort {
+        flex: 1 1 auto;
+      }
+      .shop-list-navigation {
+        right: max(10px, env(safe-area-inset-right, 0px));
+        gap: 6px;
+      }
+      .shop-list-navigation button {
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+      }
+    }
+  </style>
+
+  <script src="scripts/shop.js?v=20261231-sort-navigation" defer></script>
 </head>
 
 <body>
@@ -94,9 +211,21 @@
       </div>
 
       <!-- РЕЗУЛЬТАТИ -->
-      <div class="shop-results-heading">
+      <div class="shop-results-heading" id="shop-results-heading">
         <h2 id="shop-results-title">Усі товари</h2>
-        <span id="shop-results-count"></span>
+        <div class="shop-list-tools">
+          <span id="shop-results-count"></span>
+          <label class="shop-sort-control">
+            <span>Сортування:</span>
+            <select id="shop-sort" aria-label="Сортування товарів" disabled>
+              <option value="category-price" selected>За розділами, ціна ↑</option>
+              <option value="price-asc">Ціна: від дешевих</option>
+              <option value="price-desc">Ціна: від дорогих</option>
+              <option value="name-asc">Назва: А–Я</option>
+              <option value="name-desc">Назва: Я–А</option>
+            </select>
+          </label>
+        </div>
       </div>
 
       <section class="product-grid" id="product-grid" aria-live="polite">
@@ -389,6 +518,12 @@
     </footer>
 
   </div>
+
+  <!-- ПЕРЕХІД ДО ПОЧАТКУ / КІНЦЯ ПОТОЧНОГО СПИСКУ -->
+  <nav class="shop-list-navigation" id="shop-list-navigation" aria-label="Прокручування списку товарів" hidden>
+    <button type="button" id="shop-list-up" aria-label="На початок списку товарів" title="На початок списку"><span aria-hidden="true">↑</span></button>
+    <button type="button" id="shop-list-down" aria-label="У кінець списку товарів" title="У кінець списку"><span aria-hidden="true">↓</span></button>
+  </nav>
 
   <!-- КАРТКА ТОВАРУ -->
   <div class="shop-modal" id="product-modal" hidden>
