@@ -239,6 +239,29 @@
     });
   }
 
+  function orderedCategoryEntries() {
+    return sortedCategoryEntries(
+      categories.entries(),
+      entry => entry[1].title,
+      CATEGORY_PREFERRED_ORDER.map(entry => entry[0])
+    );
+  }
+
+  // Такий самий порядок розділів, як у навігації.
+  // Усередині розділу — ціна за зростанням, незалежно від підрозділу.
+  // Товари без категорії не приховуємо, а залишаємо наприкінці.
+  function sortCatalogProducts(items) {
+    const positions = new Map(
+      orderedCategoryEntries().map(([id], index) => [id, index])
+    );
+    const unclassified = positions.size;
+    return Array.from(items).sort((a, b) =>
+      (positions.get(a.category) ?? unclassified) -
+      (positions.get(b.category) ?? unclassified) ||
+      a.price - b.price
+    );
+  }
+
   function preferredSubcategories(categoryId) {
     const group = CATEGORY_PREFERRED_ORDER.find(([labels]) =>
       (Array.isArray(labels) ? labels : [labels]).some(label =>
@@ -297,8 +320,7 @@
 
     appendButton("all", "Усі товари");
 
-    sortedCategoryEntries(categories.entries(), entry => entry[1].title,
-      CATEGORY_PREFERRED_ORDER.map(entry => entry[0]))
+    orderedCategoryEntries()
       .forEach(([id, category]) => {
         appendButton(id, category.title, normalizeText(category.title) === "знижки");
       });
@@ -453,7 +475,7 @@
         .filter(product => product.name && product.price > 0);
 
       rebuildCategories();
-      products.sort((a, b) => a.price - b.price);
+      products = sortCatalogProducts(products);
       renderProducts();
 
       console.info(
@@ -581,8 +603,7 @@
         }
 
         return true;
-      })
-      .sort((a, b) => a.price - b.price);
+      });
   }
 
   // =========================================================
