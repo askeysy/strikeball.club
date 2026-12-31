@@ -75,6 +75,12 @@
   const resultsCount =
     document.getElementById("shop-results-count");
 
+  const sortSelect = document.getElementById("shop-sort");
+  const resultsHeading = document.getElementById("shop-results-heading");
+  const listNavigation = document.getElementById("shop-list-navigation");
+  const listUpButton = document.getElementById("shop-list-up");
+  const listDownButton = document.getElementById("shop-list-down");
+
   const productModal =
     document.getElementById("product-modal");
 
@@ -561,6 +567,27 @@
   // ФИЛЬТРАЦИЯ И ПОИСК
   // =========================================================
 
+  function sortVisibleProducts(items, mode) {
+    // items уже відфільтровані; основний масив products не змінюємо.
+    const compareName = (a, b) =>
+      a.name.localeCompare(b.name, "uk-UA", { sensitivity: "base", numeric: true });
+
+    switch (mode) {
+      case "price-asc":
+        return items.sort((a, b) => a.price - b.price);
+      case "price-desc":
+        return items.sort((a, b) => b.price - a.price);
+      case "name-asc":
+        return items.sort(compareName);
+      case "name-desc":
+        return items.sort((a, b) => compareName(b, a));
+      default:
+        // Стандартний порядок: розділи, всередині — ціна за зростанням.
+        // Він установлений після завантаження каталогу та збережений фільтром.
+        return items;
+    }
+  }
+
   function getFilteredProducts() {
     const query = normalizeText(searchInput.value);
 
@@ -568,7 +595,7 @@
       .split(/\s+/)
       .filter(Boolean);
 
-    return products
+    const filtered = products
       .filter(product => {
         if (
           selectedCategory !== "all" &&
@@ -604,6 +631,8 @@
 
         return true;
       });
+
+    return sortVisibleProducts(filtered, sortSelect?.value || "category-price");
   }
 
   // =========================================================
@@ -702,6 +731,9 @@
 
     emptyState.hidden = visibleProducts.length !== 0;
     productGrid.hidden = visibleProducts.length === 0;
+    if (sortSelect) sortSelect.disabled = visibleProducts.length === 0;
+    if (listNavigation) listNavigation.hidden = visibleProducts.length === 0;
+    scheduleListInsetsUpdate();
 
     resultsCount.textContent =
       `Знайдено: ${visibleProducts.length}`;
@@ -727,6 +759,69 @@
     }
 
     clearSearchButton.hidden = !searchInput.value;
+  }
+
+  // =========================================================
+  // СОРТУВАННЯ ТА ПЕРЕМІЩЕННЯ ПО СПИСКУ
+  // =========================================================
+
+  sortSelect?.addEventListener("change", renderProducts);
+
+  const shopHeader = document.querySelector(".shop-page .site-header");
+  const shopFooter = document.querySelector(".shop-page .site-footer");
+  let listInsetsFrame = null;
+
+  function updateListInsets() {
+    listInsetsFrame = null;
+    if (!listNavigation) return;
+
+    const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
+    const footerRect = shopFooter?.getBoundingClientRect();
+    // Плаваючі кнопки завжди вище видимого футера, у т.ч. на мобільних.
+    const footerOffset = footerRect && footerRect.top < viewportHeight &&
+      footerRect.bottom >= viewportHeight - 4
+      ? Math.ceil(Math.max(0, viewportHeight - Math.max(0, footerRect.top)))
+      : 0;
+
+    const headerRect = shopHeader?.getBoundingClientRect();
+    const headerPosition = shopHeader ? window.getComputedStyle(shopHeader).position : "";
+    const headerOffset = headerRect &&
+      (headerPosition === "fixed" || headerPosition === "sticky") &&
+      headerRect.top <= 4 && headerRect.bottom > 0
+      ? Math.ceil(headerRect.bottom)
+      : 0;
+
+    document.documentElement.style.setProperty("--sfc-shop-footer-offset", footerOffset + "px");
+    document.documentElement.style.setProperty("--sfc-shop-header-offset", headerOffset + "px");
+  }
+
+  function scheduleListInsetsUpdate() {
+    if (!listNavigation || listInsetsFrame !== null) return;
+    listInsetsFrame = window.requestAnimationFrame(updateListInsets);
+  }
+
+  function scrollProductList(toEnd) {
+    if (productGrid.hidden || !productGrid.firstElementChild) return;
+    updateListInsets();
+    const target = toEnd ? productGrid.lastElementChild : (resultsHeading || productGrid);
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto" : "smooth";
+    // scrollIntoView підтримує як прокручування сторінки, так і вкладеної області.
+    target?.scrollIntoView({ block: toEnd ? "end" : "start", inline: "nearest", behavior });
+  }
+
+  listUpButton?.addEventListener("click", () => scrollProductList(false));
+  listDownButton?.addEventListener("click", () => scrollProductList(true));
+
+  if (listNavigation) {
+    window.addEventListener("resize", scheduleListInsetsUpdate, { passive: true });
+    window.addEventListener("scroll", scheduleListInsetsUpdate, { passive: true, capture: true });
+    if (typeof ResizeObserver === "function") {
+      const listInsetsObserver = new ResizeObserver(scheduleListInsetsUpdate);
+      if (shopHeader) listInsetsObserver.observe(shopHeader);
+      if (shopFooter) listInsetsObserver.observe(shopFooter);
+    }
+    scheduleListInsetsUpdate();
   }
 
   // =========================================================
