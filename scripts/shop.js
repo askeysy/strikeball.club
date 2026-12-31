@@ -420,6 +420,199 @@
   }
 
   // =========================================================
+  // ЗОБРАЖЕННЯ СПИСКУ: завантаження поряд із видимою областю,
+  // обмеження одночасних запитів і відновлення після помилок.
+  // Галерея товару продовжує використовувати setCatalogImage.
+  // =========================================================
+
+  function cardImageCandidates(product) {
+    const ownImages = [...new Set([product.image, ...(product.images || [])].filter(Boolean))];
+    if (!ownImages.length) return [];
+
+    const first = productImageCandidates(ownImages[0], 640);
+    const gallery = productImageCandidates(ownImages[0], 1600);
+    // Спочатку основне фото, потім той самий URL формату галереї та
+    // оригінал. Якщо всі варіанти недоступні — ще одне фото цього товару.
+    const alternative = ownImages[1]
+      ? productImageCandidates(ownImages[1], 640).slice(0, 1)
+      : [];
+    return [...new Set([first[0], gallery[0], ...first.slice(1), ...alternative].filter(Boolean))];
+  }
+
+  function createCardImageLoader() {
+    const records = new Map();
+    const waiting = new Set();
+    const active = new Set();
+    const margin = 240;
+    let scanFrame = null;
+
+    function eligible(job) {
+      return job.near && !job.active && !job.retryTimer && !job.finished;
+    }
+
+    function enqueue(job) {
+      if (eligible(job)) waiting.add(job);
+    }
+
+    function setNear(job, near) {
+      job.near = near;
+      if (near) enqueue(job);
+      else waiting.delete(job);
+    }
+
+    function finish(job, success) {
+      job.finished = true;
+      waiting.delete(job);
+      observer?.unobserve(job.card);
+      records.delete(job.card);
+      if (success) {
+        job.imageBox.classList.remove("product-card__image--missing");
+      } else {
+        job.image.removeAttribute("src");
+        job.imageBox.classList.add("product-card__image--missing");
+      }
+    }
+
+    function pump() {
+      // Не перевантажуємо Google Drive та мобільний браузер паралельними
+      // завантаженнями великого каталогу.
+      const limit = window.matchMedia("(max-width: 767px)").matches ? 3 : 6;
+      while (active.size < limit && waiting.size) {
+        const job = waiting.values().next().value;
+        waiting.delete(job);
+        if (eligible(job)) startAttempt(job);
+      }
+    }
+
+    function startAttempt(job) {
+      const { image } = job;
+      job.active = true;
+      active.add(job);
+      const token = ++job.token;
+
+      function settled(ok) {
+        if (!job.active || job.token !== token) return;
+        clearTimeout(job.timeout);
+        job.timeout = null;
+        image.onload = null;
+        image.onerror = null;
+        job.active = false;
+        active.delete(job);
+
+        if (ok) {
+          finish(job, true);
+        } else {
+          image.removeAttribute("src");
+          job.index++;
+          let delay = 350;
+
+          if (job.index >= job.urls.length) {
+            if (job.retried) {
+              finish(job, false);
+              pump();
+              return;
+            }
+            // Одна додаткова спроба після паузи, навіть коли всі URL
+            // тимчасово помилкові. Без нескінченних повторів.
+            job.retried = true;
+            job.urls = [job.urls[0]];
+            job.index = 0;
+            delay = 1500;
+          }
+
+          // Поки чекаємо, слот доступний іншому видимому товару.
+          job.retryTimer = window.setTimeout(() => {
+            job.retryTimer = null;
+            enqueue(job);
+            pump();
+          }, delay);
+        }
+
+        pump();
+      }
+
+      image.onload = () => settled(image.naturalWidth > 0);
+      image.onerror = () => settled(false);
+      job.timeout = window.setTimeout(() => settled(false), 15000);
+      image.src = job.urls[job.index];
+    }
+
+    const observer = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const job = records.get(entry.target);
+          if (job) setNear(job, entry.isIntersecting);
+        }
+        pump();
+      }, { root: null, rootMargin: margin + "px 0px", threshold: 0 })
+      : null;
+
+    // Резерв для браузерів без IntersectionObserver: та сама черга,
+    // але видимість перевіряємо під час прокручування та зміни розміру.
+    function scheduleScan() {
+      if (observer || scanFrame !== null) return;
+      scanFrame = window.requestAnimationFrame(() => {
+        scanFrame = null;
+        const height = document.documentElement.clientHeight || window.innerHeight;
+        const width = document.documentElement.clientWidth || window.innerWidth;
+        for (const job of records.values()) {
+          const rect = job.card.getBoundingClientRect();
+          setNear(job, rect.bottom >= -margin && rect.top <= height + margin &&
+            rect.right > 0 && rect.left < width && rect.width > 0 && rect.height > 0);
+        }
+        pump();
+      });
+    }
+
+    if (!observer) {
+      window.addEventListener("scroll", scheduleScan, { passive: true, capture: true });
+      window.addEventListener("resize", scheduleScan, { passive: true });
+    }
+
+    function register(card, image, imageBox, product) {
+      const urls = cardImageCandidates(product);
+      if (!urls.length) {
+        imageBox.classList.add("product-card__image--missing");
+        return;
+      }
+      // Власна лінива черга: src призначаємо лише біля видимої області.
+      // Не ставимо loading=lazy разом із чергою, щоб браузер не затримав
+      // зайнятий слот до прокручування наступного екрана.
+      image.loading = "eager";
+      image.decoding = "async";
+      image.referrerPolicy = "no-referrer";
+      const job = { card, image, imageBox, urls, index: 0, token: 0, near: false,
+        active: false, finished: false, retried: false, retryTimer: null, timeout: null };
+      records.set(card, job);
+      if (observer) observer.observe(card);
+      else scheduleScan();
+    }
+
+    function reset() {
+      // При пошуку, фільтруванні або сортуванні зупиняємо стару чергу,
+      // щоб невидимі картки не заважали завантаженню нового списку.
+      observer?.disconnect();
+      for (const job of records.values()) {
+        job.token++;
+        job.finished = true;
+        clearTimeout(job.timeout);
+        clearTimeout(job.retryTimer);
+        job.image.onload = null;
+        job.image.onerror = null;
+        if (job.active) job.image.removeAttribute("src");
+        job.active = false;
+      }
+      records.clear();
+      waiting.clear();
+      active.clear();
+    }
+
+    return { register, reset, refresh: scheduleScan };
+  }
+
+  const cardImageLoader = createCardImageLoader();
+
+  // =========================================================
   // ЗАГРУЗКА ТОВАРОВ ИЗ GOOGLE SHEETS API
   // =========================================================
 
@@ -642,6 +835,7 @@
   function renderProducts() {
     const visibleProducts = getFilteredProducts();
 
+    cardImageLoader.reset();
     productGrid.replaceChildren();
 
     visibleProducts.forEach(product => {
@@ -663,11 +857,6 @@
       const image = document.createElement("img");
 
       image.alt = product.name;
-      image.loading = "lazy";
-
-      setCatalogImage(image, product.image, 640, () => {
-        imageBox.classList.add("product-card__image--missing");
-      });
 
       imageBox.append(image);
 
@@ -727,10 +916,12 @@
       });
 
       productGrid.append(card);
+      cardImageLoader.register(card, image, imageBox, product);
     });
 
     emptyState.hidden = visibleProducts.length !== 0;
     productGrid.hidden = visibleProducts.length === 0;
+    cardImageLoader.refresh();
     if (sortSelect) sortSelect.disabled = visibleProducts.length === 0;
     if (listNavigation) listNavigation.hidden = visibleProducts.length === 0;
     scheduleListInsetsUpdate();
